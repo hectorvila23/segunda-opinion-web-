@@ -55,7 +55,7 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 
 /* ---------- portada: foto + cartel ---------- */
 .hero{position:relative;background:var(--night);color:var(--paper);padding-bottom:clamp(20px,4vw,48px)}
-.hero picture img{width:100%;height:clamp(300px,44vw,560px);object-fit:cover;object-position:50% 30%}
+.hero picture img{width:100%;height:clamp(300px,44vw,560px);object-fit:cover;object-position:50% 34%}
 .hero .inner{position:relative;display:grid;grid-template-columns:1fr minmax(0,640px);gap:32px;align-items:end}
 .hero .side{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-block:28px 6px;max-width:36ch}
 .hero .side p{margin:0}
