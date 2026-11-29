@@ -1,12 +1,11 @@
 /* Segunda Opinión Dental · L'Hospitalet
-   Estilo «El panot de La Florida»: la baldosa de flor de Barcelona como fondo,
-   el rojo de la línea 1 del metro (parada Florida) como color de señalética,
+   Fondos lisos en gris piedra, el rojo de la línea 1 del metro (parada Florida) como color de señalética,
    el verde de WhatsApp solo para la acción principal. Tipografía Archivo (ancha en titulares). */
 
 @font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-style:normal;font-display:swap}
 
 :root{
-  --stone:#E7E9E6;      /* piedra del panot */
+  --stone:#E7E9E6;      /* gris piedra */
   --stone-2:#D9DCD8;
   --tile-line:#CBCFCB;
   --paper:#FFFFFF;
@@ -18,7 +17,6 @@
   --wa-ink:#FFFFFF;
   --night:#1B1F22;
   --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --panot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23CBCFCB' stroke-width='2.5'%3E%3Crect x='1.25' y='1.25' width='93.5' height='93.5'/%3E%3Ccircle cx='48' cy='35' r='11'/%3E%3Ccircle cx='48' cy='61' r='11'/%3E%3Ccircle cx='35' cy='48' r='11'/%3E%3Ccircle cx='61' cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='0' cy='0' r='14'/%3E%3Ccircle cx='96' cy='0' r='14'/%3E%3Ccircle cx='0' cy='96' r='14'/%3E%3Ccircle cx='96' cy='96' r='14'/%3E%3C/g%3E%3C/svg%3E");
   --logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='3' fill='%23E7E9E6'/%3E%3Cg fill='%231B1F22'%3E%3Ccircle cx='20' cy='10' r='6.5'/%3E%3Ccircle cx='20' cy='30' r='6.5'/%3E%3Ccircle cx='10' cy='20' r='6.5'/%3E%3Ccircle cx='30' cy='20' r='6.5'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23D2232A'/%3E%3C/svg%3E");
   color-scheme:light;
 }
@@ -78,7 +76,7 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .sec{padding-block:clamp(56px,7vw,96px)}
 .sec h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:-.005em}
 .sec .sub{max-width:62ch;margin:14px 0 0;font-size:1.08rem;color:var(--muted)}
-.tiles{background-color:var(--stone);background-image:var(--panot);background-size:96px 96px}
+.tiles{background-color:var(--stone)}
 .tiles .head h2,.tiles .head .sub{background:var(--stone);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 10px;margin-left:-10px;line-height:1.35}
 .tiles .head{max-width:780px;display:flex;flex-direction:column;gap:14px}
 .tiles .head .sub{color:var(--ink);margin:0}
@@ -146,6 +144,7 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .metro li.here{padding-top:44px;color:var(--ink);font-weight:800;font-stretch:115%;text-transform:uppercase}
 .metro li.here::before{width:40px;height:40px;margin-left:-20px;top:-6px;background:var(--red);border-color:var(--ink)}
 .metro li.here small{display:block;text-transform:none;font-weight:600;font-stretch:100%;color:var(--red)}
+.l5line ol::before{background:#0064B0}.l5line li.here::before{background:#0064B0}.l5line li.here small{color:#0064B0}
 .where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .where div{background:var(--stone);padding:18px 20px;border-radius:2px}
 .where .label{display:block;margin-bottom:4px;color:var(--red)}
@@ -192,7 +191,7 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .mbar{display:none}
 
 /* ---------- páginas interiores (blog, equipo, 404, privacidad) ---------- */
-body:not(.home){background-image:var(--panot);background-size:96px 96px}
+
 body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;background:var(--paper);padding-block:0 48px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));border-radius:2px}
 .wrap > nav{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:3px solid var(--ink);font-weight:600}
 .wrap > nav a{text-decoration:none}
