@@ -1,5 +1,5 @@
 /* Segunda Opinión Dental · L'Hospitalet
-   Fondos lisos en gris piedra, el rojo de la línea 1 del metro (parada Florida) como color de señalética,
+   Fondo gris piedra con una trama de puntos suave (como un plano), el rojo de la línea 1 del metro (parada Florida) como color de señalética,
    el verde de WhatsApp solo para la acción principal. Tipografía Archivo (ancha en titulares). */
 
 @font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-style:normal;font-display:swap}
@@ -7,6 +7,7 @@
 :root{
   --stone:#E7E9E6;      /* gris piedra */
   --stone-2:#D9DCD8;
+  --dots:radial-gradient(circle at 2px 2px,#CBD0CB 1.3px,transparent 1.6px);
   --tile-line:#CBCFCB;
   --paper:#FFFFFF;
   --ink:#1B1F22;
@@ -22,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--stone);color:var(--ink);font:400 1.0625rem/1.65 var(--font);-webkit-text-size-adjust:100%}
+body{background:var(--stone) var(--dots) 0 0/22px 22px;color:var(--ink);font:400 1.0625rem/1.65 var(--font);-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -76,8 +77,8 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .sec{padding-block:clamp(56px,7vw,96px)}
 .sec h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:-.005em}
 .sec .sub{max-width:62ch;margin:14px 0 0;font-size:1.08rem;color:var(--muted)}
-.tiles{background-color:var(--stone)}
-.tiles .head h2,.tiles .head .sub{background:var(--stone);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 10px;margin-left:-10px;line-height:1.35}
+.tiles{background:var(--stone) var(--dots) 0 0/22px 22px}
+.tiles .head h2,.tiles .head .sub{display:block}
 .tiles .head{max-width:780px;display:flex;flex-direction:column;gap:14px}
 .tiles .head .sub{color:var(--ink);margin:0}
 .white{background:var(--paper)}
@@ -144,6 +145,7 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .metro li.here{padding-top:44px;color:var(--ink);font-weight:800;font-stretch:115%;text-transform:uppercase}
 .metro li.here::before{width:40px;height:40px;margin-left:-20px;top:-6px;background:var(--red);border-color:var(--ink)}
 .metro li.here small{display:block;text-transform:none;font-weight:600;font-stretch:100%;color:var(--red)}
+.mline{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}.mline+.mline{margin-top:30px;padding-top:26px;border-top:1px solid var(--stone-2)}.mline > .l1{margin-top:4px;font-size:.9rem}
 .l5line ol::before{background:#0064B0}.l5line li.here::before{background:#0064B0}.l5line li.here small{color:#0064B0}
 .where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .where div{background:var(--stone);padding:18px 20px;border-radius:2px}
