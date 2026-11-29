@@ -2,9 +2,9 @@
    1) Test «¿Te pasa alguna de estas cosas?»: lo que marca el paciente viaja en el mensaje de WhatsApp,
       junto con la página de origen, para que recepción sepa de dónde viene cada paciente.
    2) Medición sin cookies: cada clic en un enlace con data-evento (WhatsApp, llamar, cómo llegar…)
-      se cuenta en GoatCounter si está activado (window.GC_CODE). */
+      se cuenta en GoatCounter si está activado (solo en el dominio real, no en vistas previas). */
 (function(){
-  var GC = window.GC_CODE || "";
+  var GC = location.hostname === "segundaopiniondentalhospitalet.es" ? "segundaopinionflorida" : "";
   function contar(nombre){
     if(!GC) return;
     var path = location.pathname.replace(/\/$/, "/index") + "#" + nombre;
