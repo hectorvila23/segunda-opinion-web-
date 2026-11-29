@@ -63,7 +63,10 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .hero .side .stars{display:block;font-size:clamp(2.6rem,5vw,4.4rem);font-weight:800;font-stretch:122%;line-height:1;margin-bottom:8px}
 .hero .side a{color:var(--paper)}
 .sign{background:var(--paper);color:var(--ink);margin-top:-150px;padding:28px 30px 24px;border-radius:2px;position:relative;box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
-.sign .station{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sign .station{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:16px}
+.sign .station .l5{margin-left:8px}
+.l1.l5{background:#0064B0}
+.also-l5{margin:22px 0 0;display:flex;align-items:center;gap:10px;font-weight:600}
 .sign .eyebrow{font-weight:600;margin:0 0 8px;color:var(--muted)}
 .sign h1{font-size:clamp(2rem,4vw,3.1rem);font-weight:800;font-stretch:120%;text-transform:uppercase;letter-spacing:-.005em;line-height:.95;margin-bottom:16px}
 .sign .lead{font-size:1.1rem;margin:0 0 20px}
