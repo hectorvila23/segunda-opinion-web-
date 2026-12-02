@@ -42,15 +42,30 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 .inner{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
 /* ---------- cabecera ---------- */
-.top{background:var(--paper);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--stone-2)}
-.top .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+html{scroll-padding-top:84px}
+.top{background:var(--paper);border-bottom:1px solid var(--stone-2)}
+.top .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
 .logo i{width:36px;height:36px;background:var(--logo) center/contain no-repeat;flex:none}
 .logo b{display:block;font-weight:800;font-stretch:118%;text-transform:uppercase;font-size:.98rem;letter-spacing:.01em;line-height:1.1}
 .logo small{display:block;font-size:.78rem;color:var(--muted)}
-.top nav{display:flex;align-items:center;gap:22px}
-.top nav a:not(.btn){font-weight:600;text-decoration:none}
-.top nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--red)}
+.top-acc{display:flex;align-items:center;gap:18px;flex:none}
+.top .lang{font-weight:600;font-size:.92rem;text-decoration:none;color:var(--muted)}
+.top .lang-s{display:none}
+.top .lang:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red)}
+
+/* pestañas: una línea de metro con sus paradas, siempre visible arriba */
+.tabs{position:sticky;top:0;z-index:20;background:var(--night);border-bottom:5px solid var(--red);box-shadow:0 8px 20px -14px rgba(0,0,0,.6)}
+.tabs .inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs a{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 6px 12px;color:#fff;text-decoration:none;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;line-height:1.1;text-align:center;border-left:1px solid rgba(255,255,255,.14)}
+.tabs a:last-child{border-right:1px solid rgba(255,255,255,.14)}
+.tabs a svg{width:24px;height:24px;flex:none}
+.tabs a::after{content:"";position:absolute;left:50%;bottom:-11px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#fff;border:3px solid var(--red);box-sizing:border-box;transition:transform .15s}
+.tabs a:hover{background:#2C3338}
+.tabs a:hover::after{transform:scale(1.25)}
+.tabs a[aria-current]{background:var(--red)}
+.tabs a[aria-current]::after{background:var(--night);border-color:#fff;transform:scale(1.25)}
+.tabs a:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 
 /* ---------- portada: foto + cartel ---------- */
 .hero{position:relative;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--stone-2);padding-block:clamp(20px,3vw,40px) clamp(28px,4vw,56px)}
@@ -194,14 +209,7 @@ h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
 
 /* ---------- páginas interiores (blog, equipo, 404, privacidad) ---------- */
 
-body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;background:var(--paper);padding-block:0 48px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));border-radius:2px}
-.wrap > nav{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:3px solid var(--ink);font-weight:600}
-.wrap > nav a{text-decoration:none}
-.wrap > nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:.92rem;letter-spacing:.01em}
-.wrap > nav .brand::before{content:"";width:32px;height:32px;background:var(--logo) center/contain no-repeat;flex:none}
-.navlinks{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.navlinks a:not(.navwa):hover{text-decoration:underline;text-decoration-color:var(--red)}
-.navwa{background:var(--wa);color:var(--wa-ink)!important;padding:8px 14px;border-radius:4px;font-weight:700}
+body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;background:var(--paper);padding-block:6px 48px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));border-radius:2px}
 .wrap h1{font-size:clamp(2rem,4.6vw,2.9rem);font-weight:800;font-stretch:112%;margin:34px 0 12px;letter-spacing:-.01em}
 .wrap article h2,.wrap main h2:not(.doc h2){font-size:1.45rem;font-weight:800;font-stretch:108%;margin:38px 0 10px}
 .wrap h3{font-size:1.15rem;font-weight:800;margin:26px 0 6px}
@@ -237,7 +245,6 @@ body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;backgrou
   .take,.split{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:860px){
-  .top nav a:not(.btn){display:none}
   .hero .inner{grid-template-columns:minmax(0,1fr)}
   .sign{padding:22px 20px 20px}
   .line{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -251,11 +258,25 @@ body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;backgrou
   .sits,.posts,.contact,.team{grid-template-columns:minmax(0,1fr)}
   .logo small{display:none}
   .top .btn .long{display:none}
+  .top .inner{min-height:58px;gap:10px}
+  .top-acc{gap:12px}
+  .top .btn{padding:.7em 1em}
+  .logo{gap:9px}
+  .logo i{width:30px;height:30px}
+  .logo b{font-size:.84rem;font-stretch:108%}
+  .top .lang{font-size:.82rem;font-weight:700;border:1.5px solid var(--stone-2);border-radius:4px;padding:5px 7px;line-height:1}
+  .top .lang-l{display:none}.top .lang-s{display:inline}
+  .tabs a{flex-direction:column;gap:4px;min-height:62px;padding:8px 2px 12px;font-size:.72rem;font-stretch:100%;letter-spacing:0}
+  .tabs a:first-child{border-left:0}.tabs a:last-child{border-right:0}
   .ticket{transform:none;padding:22px 20px 22px 64px}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--stone-2);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25)}
   .mbar a{flex:1;justify-content:center}
   .mbar .btn-line{flex:0 0 auto}
   .wrap > .cta{padding:22px}
+}
+@media (max-width:390px){
+  .tabs a{font-size:.66rem}
+  .logo b{font-size:.78rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .doc:has(.portrait){grid-template-columns:120px 1fr}
