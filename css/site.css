@@ -79,7 +79,8 @@ html{scroll-padding-top:84px}
 .hero .side a{color:var(--ink)}
 .sign{background:var(--paper);color:var(--ink);margin-top:0;padding:28px 30px 24px;border-radius:2px;position:relative;box-shadow:0 24px 50px -24px rgba(0,0,0,.35);border:1px solid var(--stone-2)}
 .sign .station{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:16px}
-.sign .station .l5{margin-left:8px}
+.sign .station.dos-lineas{flex-direction:column;align-items:flex-start;gap:8px}
+.sign .station .linea{display:flex;align-items:center;gap:10px}
 .l1.l5{background:#0064B0}
 .also-l5{margin:22px 0 0;display:flex;align-items:center;gap:10px;font-weight:600}
 .sign .eyebrow{font-weight:600;margin:0 0 8px;color:var(--muted)}
