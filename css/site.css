@@ -365,3 +365,7 @@ body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;backgrou
 .doc .ficha b{color:var(--ink)}
 .team:has(.ficha)>.doc{grid-column:1/-1}
 @media (min-width:621px){.team:has(.ficha)>.doc{grid-template-columns:160px 1fr}.team:has(.ficha)>.doc .portrait{width:160px;height:200px}}
+.cifras{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cifras li{background:var(--stone);padding:14px 16px;border-radius:2px;font-size:.88rem;color:var(--muted);line-height:1.35}
+.cifras b{display:block;font-size:1.7rem;font-weight:800;font-stretch:115%;color:var(--red);line-height:1.1;margin-bottom:4px}
+@media (max-width:620px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
