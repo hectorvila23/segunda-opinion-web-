@@ -1,6 +1,7 @@
 /* PROPUESTA · animaciones al hacer scroll (el bolígrafo va escribiendo) + mensaje de WhatsApp con lo marcado */
 (function(){
   var root = document.documentElement;
+  var tema = (location.search.match(/tema=([abc])/) || [])[1]; if(tema) root.setAttribute("data-tema", tema);
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!reduce) root.classList.add("anim");
 
