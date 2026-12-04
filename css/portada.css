@@ -176,7 +176,7 @@ p{margin:0}
 .reel-wrap::-webkit-scrollbar{display:none}
 .reel{list-style:none;margin:0;padding:0 max(clamp(16px,4vw,48px),calc((100vw - var(--w))/2 + 48px));display:flex;gap:18px;width:max-content;will-change:transform}
 .reel li{width:clamp(220px,22vw,290px);flex:none}
-.reel video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--mist)}
+.reel video,.reel img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--mist)}
 .reel b{display:block;font-family:var(--serif);font-weight:500;font-size:1.3rem;margin-top:14px}
 .reel span{display:block;color:var(--muted);font-size:.93rem}
 .rating-row{margin-top:clamp(40px,5vw,64px)}
