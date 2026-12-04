@@ -35,11 +35,16 @@
     /* equipo: la fila de vídeos avanza en horizontal con el scroll */
     if(reel && wide.matches){
       var rr = reelWrap.getBoundingClientRect();
-      var q = clamp((innerHeight - rr.top) / (innerHeight + rr.height));
+      /* el director queda en el centro cuando la sección está a media pantalla */
+      var q = clamp((innerHeight * 0.85 - rr.top) / (rr.height + innerHeight * 0.3));
       var max = Math.max(0, reel.scrollWidth - innerWidth);
-      reel.style.transform = "translateX(" + (-q * max * 1.1) + "px)";
+      reel.style.transform = "translateX(" + (-q * max) + "px)";
     }
   }
+  /* móvil: la fila empieza con el Dr. Ramón Vilà en el centro */
+  var dir = document.querySelector(".reel .is-director");
+  var rw = document.querySelector(".reel-wrap");
+  if(dir && rw && !wide.matches){ rw.scrollLeft = dir.offsetLeft + dir.offsetWidth / 2 - rw.clientWidth / 2; }
   function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
   addEventListener("scroll", onScroll, {passive:true});
   addEventListener("resize", onScroll);
