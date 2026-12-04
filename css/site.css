@@ -387,3 +387,76 @@ body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;backgrou
 .doc .ficha b{color:var(--ink)}
 .team:has(.ficha)>.doc{grid-column:1/-1}
 @media (min-width:621px){.team:has(.ficha)>.doc{grid-template-columns:160px 1fr}.team:has(.ficha)>.doc .portrait{width:160px;height:200px}}
+
+/* =====================================================================
+   ESTILO 2 (dic 2026) · grafito y lavanda, titulares en Bodoni Moda
+   Capa que se aplica encima del estilo anterior en todas las páginas
+   interiores. La portada usa su propia hoja (css/portada.css).
+   ===================================================================== */
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --stone:#F5F5F7;--stone-2:#DFDEE6;--tile-line:#DFDEE6;--dots:none;
+  --paper:#FFFFFF;--ink:#2B2D35;--muted:#5D5F6B;
+  --red:#4B3FC4;--red-ink:#FFFFFF;--night:#23242B;
+  --lav:#DCD3FF;--mist:#ECEAF4;--metro-l1:#D2232A;--metro-l5:#0067B1;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+}
+body{background:var(--stone)}
+a{text-decoration-thickness:1.5px;text-underline-offset:4px}
+.label,.logo b,.tabs a,.sign h1,.sec h2,.metro li.here,.contact .k,.site-foot b{text-transform:none;letter-spacing:0}
+.label{font-stretch:100%;font-weight:600;font-size:.9rem}
+h1,h2,.sec h2,.sign h1,.wrap h1,.wrap article h2,.wrap main h2:not(.doc h2),.wrap > .cta h2,.callout h2,.ticket h3{font-family:var(--serif);font-weight:500;font-stretch:100%;letter-spacing:-.01em;line-height:1.08}
+.wrap h1{font-size:clamp(2.3rem,5vw,3.4rem)}
+.wrap article h2,.wrap main h2:not(.doc h2){font-size:1.75rem}
+.sec h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+.sign h1{font-size:clamp(2.2rem,4vw,3.3rem)}
+.doc h2,.wrap .list .card h2,.post b,.sit h3,.promises b{font-family:var(--serif);font-weight:500;font-stretch:100%}
+.doc h2{font-size:1.5rem}.wrap .list .card h2{font-size:1.4rem}.post b{font-size:1.35rem}.sit h3{font-size:1.35rem}.promises b{font-size:1.25rem}
+.btn{border-radius:999px;font-weight:600;font-stretch:100%}
+.l1{background:var(--metro-l1)}.l1.l5{background:var(--metro-l5)}
+.metro ol::before{background:var(--metro-l1)}
+.metro li.here::before{background:var(--metro-l1)}
+.metro li.here small{color:var(--muted)}
+
+/* cabecera con el logo VILÀ */
+.top{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .inner{min-height:72px}
+.logo i{width:128px;height:48px;background:var(--ink);-webkit-mask:url(/img/logo-vila.svg) no-repeat left center/contain;mask:url(/img/logo-vila.svg) no-repeat left center/contain}
+.logo span{border-left:1px solid var(--stone-2);padding-left:14px}
+.logo b{font-family:var(--serif);font-weight:500;font-stretch:100%;font-size:1.08rem}
+.logo small{font-size:.8rem}
+@media (max-width:620px){.logo span{display:none}.logo i{width:110px;height:42px}}
+
+/* pestañas: barra clara y fina */
+.tabs{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--stone-2);box-shadow:none}
+.tabs a{color:var(--ink);font-weight:500;font-stretch:100%;min-height:52px;border-color:var(--stone-2)!important;padding:8px 6px}
+.tabs a::after{display:none}
+.tabs a:hover{background:var(--mist)}
+.tabs a[aria-current]{background:transparent;color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
+.tabs a:focus-visible{outline-color:var(--red)}
+
+/* piezas que eran rojas o de baldosa */
+.tiles{background:var(--stone)}
+.sit h3::before{background:var(--lav)}
+.callout{background:var(--night);border-radius:22px}
+.callout .btn-wa:hover{background:#0c5a3f}
+.ticket::before{background:var(--lav);color:var(--ink)}
+.sign,.stop .card,.where div,.post,.doc,.wrap .box,.wrap .list .card,.metro,.card{border-radius:18px}
+.post{border-top:0;background:var(--mist)}
+.post:hover{background:var(--lav)}
+.wrap .list .card{border-top:1px solid var(--stone-2)}
+.wrap .list .card:hover{background:var(--mist)}
+.wrap .box{background:var(--mist);border-left:0}
+.wrap .byline{border-left-color:var(--lav)}
+.faq summary{font-weight:600;font-stretch:100%}
+.faq summary::after{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+.sec.dark{background:var(--night)}
+.site-foot{background:#1B1C21}
+.site-foot b{font-stretch:100%}
+.contact .k{font-stretch:100%;font-weight:600}
+.hero{background:#fff}
+/* sin mayúsculas forzadas en ningún rótulo */
+*,*::before,*::after{text-transform:none!important}
+.label,.datos dt,.ticket::before,.contact .k{letter-spacing:0!important}
+.ticket::before{content:"Segunda opinión"}
+.datos dt{color:var(--lav);font-stretch:100%;font-weight:600;font-size:.85rem}
