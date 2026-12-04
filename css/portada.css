@@ -309,3 +309,8 @@ p{margin:0}
   .anim .sec h2.in{background-size:100% 100%}
   .anim .sec h2:not(.small-h) + .sub{margin-top:22px}
 }
+
+/* la foto del equipo se ve entera (sin recortar a nadie) */
+.hero{min-height:0;align-items:center}
+.hero-photo{align-self:center;aspect-ratio:4/3;background:#fff}
+.hero-photo img{object-fit:cover;object-position:50% 50%}
