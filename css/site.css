@@ -471,7 +471,7 @@ h1,h2,.sec h2,.sign h1,.wrap h1,.wrap article h2,.wrap main h2:not(.doc h2),.wra
 .addr-bar u{margin-left:10px;text-decoration-color:#DCD3FF;text-underline-offset:3px}
 .addr-bar a:hover u{color:#DCD3FF}
 @media (max-width:720px){.addr-bar .ab-metro{display:none}}
-@media (max-width:440px){.addr-bar .ab-city{display:none}}
+@media (max-width:440px){.addr-bar a{font-size:.8125rem;gap:4px}.addr-bar u{margin-left:6px}}
 .hero-addr{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:600}
 .hero-addr svg{width:20px;height:20px;flex:none}
 .hero-addr a{color:inherit}
