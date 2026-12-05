@@ -329,3 +329,4 @@ p{margin:0}
 .hero-addr{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:600}
 .hero-addr svg{width:20px;height:20px;flex:none}
 .hero-addr a{color:inherit}
+.addr-bar .ab-city,.addr-bar b,.addr-bar u{white-space:nowrap}
