@@ -43,6 +43,9 @@
     f.addEventListener("change", update);
   });
 
+  /* 3) Asistente de preguntas frecuentes (respuestas preparadas, sin IA): js/asistente.js */
+  var as = document.createElement("script"); as.src = "/js/asistente.js"; as.defer = true; document.head.appendChild(as);
+
   document.querySelectorAll("video.portrait").forEach(function(v){
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); }
   });
