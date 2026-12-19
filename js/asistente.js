@@ -23,6 +23,21 @@
   }
 
   /* ---------- respuestas preparadas ---------- */
+  /* ---------- trato cercano: saludo según la hora, devolver el saludo, empatía ---------- */
+  function franja(){ var h = new Date().getHours(); return h >= 6 && h < 13 ? "dia" : (h >= 13 && h < 21 ? "tarde" : "noche"); }
+  var SALUDO_HORA = { dia:C("¡Buenos días!","Bon dia!"), tarde:C("¡Buenas tardes!","Bona tarda!"), noche:C("¡Buenas noches!","Bona nit!") };
+  var DESPEDIDA_HORA = { dia:C("Que tengas un buen día.","Que tinguis un bon dia."), tarde:C("Que tengas una buena tarde.","Que tinguis una bona tarda."), noche:C("Que descanses.","Que descansis.") };
+  var EMPATIA = {
+    dolor:C("Vaya, siento mucho que tengas dolor. Te ayudo.","Vaja, sento molt que tinguis dolor. T'ajudo."),
+    medicacion:C("Vaya, siento mucho que tengas dolor. Te cuento.","Vaja, sento molt que tinguis dolor. T'explico."),
+    grave:C("Lo siento mucho. Esto conviene mirarlo pronto.","Ho sento molt. Això convé mirar-ho aviat."),
+    roto:C("¡Vaya faena! No te preocupes, te ayudamos.","Quina mala sort! No pateixis, t'ajudem."),
+    "implante-mal":C("Entiendo que te preocupe. Te ayudamos.","Entenc que et preocupi. T'ajudem."),
+    medias:C("Entiendo lo incómodo que es quedarse a medias. Te explico.","Entenc que és molt incòmode quedar-se a mitges. T'explico."),
+    miedo:C("Gracias por contárnoslo.","Gràcies per explicar-nos-ho."),
+    salud:C("Gracias por decírnoslo, es importante.","Gràcies per dir-nos-ho, és important.")
+  };
+
   var TEMAS = [
     { id:"como", q:C("¿Cómo funciona la segunda opinión?","Com funciona la segona opinió?"),
       a:C(
@@ -83,7 +98,7 @@
     abrir: C("¿Dudas? Pregúntanos","Dubtes? Pregunta'ns"),
     titulo: C("Asistente de la clínica","Assistent de la clínica"),
     sub: C("Respuestas rápidas. Para tu caso, te atiende una persona por WhatsApp.","Respostes ràpides. Per al teu cas, t'atén una persona per WhatsApp."),
-    hola: C("Hola 👋 Soy el asistente de la Clínica Dental Florida. ¿En qué te puedo ayudar?","Hola 👋 Sóc l'assistent de la Clínica Dental Florida. En què et puc ajudar?"),
+    hola: C(" 👋 Soy el asistente de la Clínica Dental Florida, de los doctores Vilà. Estoy aquí para resolver tus dudas. ¿En qué te puedo ayudar?"," 👋 Sóc l'assistent de la Clínica Dental Florida, dels doctors Vilà. Sóc aquí per resoldre els teus dubtes. En què et puc ajudar?"),
     otra: C("Otra pregunta","Una altra pregunta"),
     cita: C("Pedir cita por WhatsApp","Demanar cita per WhatsApp"),
     llamar: C("Llamar al " + TEL_TXT,"Trucar al " + TEL_TXT),
@@ -118,6 +133,8 @@
   ".as-m a{color:#4B3FC4;text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:600}" +
   ".as-bot{background:#fff;border-bottom-left-radius:6px;box-shadow:0 1px 0 rgba(43,45,53,.05)}" +
   ".as-yo{margin-left:auto;background:#DCD3FF;border-bottom-right-radius:6px;font-weight:500}" +
+  ".as-esc{display:flex;gap:5px;align-items:center;width:62px;padding:14px 16px}.as-esc i{width:7px;height:7px;border-radius:50%;background:#9A97A8;animation:as-pt 1s infinite ease-in-out}.as-esc i:nth-child(2){animation-delay:.15s}.as-esc i:nth-child(3){animation-delay:.3s}" +
+  "@keyframes as-pt{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}" +
   ".as-nota{color:#5D5F6B;font-size:.88rem}" +
   ".as-aviso{background:#FFF4E5;border-radius:10px;padding:8px 10px;font-size:.88rem}" +
   ".as-links{list-style:none;padding:0!important}.as-links li{margin:.3em 0}.as-links a::before{content:'→ ';color:#5D5F6B}" +
@@ -174,6 +191,12 @@
     log.appendChild(d); return d;
   }
   function bajar(){ log.scrollTop = log.scrollHeight; }
+  /* «escribiendo…» un momento antes de contestar, como en un chat de verdad */
+  function escribiendo(fn, ms){
+    var d = document.createElement("div"); d.className = "as-m as-bot as-esc"; d.setAttribute("aria-label", C("Escribiendo","Escrivint"));
+    d.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(d); bajar();
+    setTimeout(function(){ d.remove(); fn(); bajar(); }, ms || 650);
+  }
   function opciones(lista){
     var o = document.createElement("div"); o.className = "as-opts";
     lista.forEach(function(x){ o.appendChild(x); });
@@ -194,8 +217,8 @@
   function menu(){
     opciones(TEMAS.map(function(t){ return boton(t.q, function(){ elegir(t, true); }); }));
   }
-  function responder(t){
-    burbuja(t.a, "bot");
+  function responder(t, previo){
+    burbuja((previo || "") + (EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + t.a, "bot");
     var lista = [enlaceWa(t.tema)];
     if(t.llamar) lista.push(enlaceTel());
     lista.push(boton(T.otra, function(){ quitarOpciones(); menu(); }));
@@ -205,7 +228,7 @@
   function elegir(t, escribirPregunta){
     quitarOpciones();
     if(escribirPregunta) burbuja(t.q, "yo");
-    setTimeout(function(){ responder(t); bajar(); }, 260);
+    escribiendo(function(){ responder(t); });
     bajar();
   }
 
@@ -224,10 +247,10 @@
   var URG = "<p><a href=\"/blog/urgencia-dental-hospitalet.html\">" + C("Qué hacer si te duele una muela","Què fer si et fa mal un queixal (en castellà)") + "</a></p>";
 
   var INTENCIONES = [
-    { id:"saludo", re:/^ (hola|buenas|buenos dias|buenas tardes|bon dia|bona tarda|hello|hi) $/,
-      a:C("<p>¡Hola! Elige una pregunta o escríbeme lo que necesites.</p>","<p>Hola! Tria una pregunta o escriu-me el que necessitis.</p>"), menu:true },
-    { id:"gracias", re:/( (gracias|grac|merci|moltes gracies|thanks|thank you) |^ (vale|ok|okay|perfecto|perfecte|de acuerdo|d acord|entendido|entesos) $)/,
-      a:C("<p>¡De nada! Si tienes otra duda, aquí estoy.</p>","<p>De res! Si tens un altre dubte, sóc aquí.</p>"), menu:true },
+    { id:"despedida", re:/ (adios|adeu|hasta luego|hasta pronto|hasta manana|nos vemos|chao|chau|bye|fins aviat|fins dema|a reveure) /,
+      fn:function(){ return { id:"despedida", a:C("<p>¡Hasta pronto! 😊 ","<p>Fins aviat! 😊 ") + DESPEDIDA_HORA[franja()] + C(" Aquí estaré si te surge cualquier duda.</p>"," Seré aquí si et sorgeix qualsevol dubte.</p>"), corto:true }; } },
+    { id:"gracias", re:/( (gracias|grac|merci|moltes gracies|mil gracies|thanks|thank you) |^ (vale|ok|okay|perfecto|perfecte|genial|de acuerdo|d acord|entendido|entesos) $)/,
+      fn:function(){ return { id:"gracias", a:C("<p>¡A ti! 😊 Ha sido un placer. ","<p>A tu! 😊 Ha estat un plaer. ") + DESPEDIDA_HORA[franja()] + C(" Si te surge otra duda, aquí estoy.</p>"," Si et sorgeix un altre dubte, sóc aquí.</p>"), corto:true }; } },
     { id:"duele-trat", re:/((duele|dolera|duelen|fa mal|fara mal|es doloros[a-z]*) (ponerse|poner|hacerse|hacer|quitar|quitarse|sacar|sacarse|treure|posar|fer)( |$))|(anestesia)/,
       a:C("<p>Es una duda muy normal. En la visita el doctor te explica cómo es el tratamiento paso a paso, qué notarás y cómo lo hacemos para que estés cómodo. Si quieres, pregúntanoslo antes por WhatsApp.</p>",
           "<p>És un dubte molt normal. A la visita el doctor t'explica com és el tractament pas a pas, què notaràs i com ho fem perquè estiguis còmode. Si vols, pregunta'ns-ho abans per WhatsApp.</p>"),
@@ -370,6 +393,23 @@
     }
     return null;
   }
+  /* si el paciente saluda, le devolvemos SU saludo y contestamos al resto del mensaje */
+  function saludoDe(q){
+    var n = normal(q);
+    var m = n.match(/^ (hola|buenas noches|buenas tardes|buenos dias|buen dia|buenas|bon dia|bona tarda|bona nit|bones|hello|hi|hey|ei)( (doctor|doctora|doctores|a todos|equipo|que tal|com va|com estas|como estas|como esta))*( |$)/);
+    if(!m) return null;
+    var g = m[1], eco;
+    if(/buenos dias|buen dia/.test(g)) eco = "¡Buenos días!";
+    else if(/buenas tardes/.test(g)) eco = "¡Buenas tardes!";
+    else if(/buenas noches/.test(g)) eco = "¡Buenas noches!";
+    else if(g === "bon dia") eco = "Bon dia!";
+    else if(g === "bona tarda") eco = "Bona tarda!";
+    else if(g === "bona nit") eco = "Bona nit!";
+    else if(g === "buenas") eco = "¡Buenas!";
+    else eco = C("¡Hola!","Hola!");
+    var resto = n.slice(m[0].length).replace(/^ *(como estas|que tal|com estas|com va)/, "");
+    return { eco:eco, resto:resto, comoEstas:/(como estas|que tal|com estas|com va)/.test(n.slice(0, m[0].length + 14)) };
+  }
   function enlacePregunta(q){
     var msg = C("Hola, os he encontrado en la web de segunda opinión (asistente · " + pagina + "). Mi pregunta: ", "Hola, us he trobat al web de segona opinió (assistent · " + pagina + "). La meva pregunta: ") + q;
     return enlaceWa(null, T.enviarWa, "whatsapp-asistente-pregunta", "https://wa.me/34" + TEL + "?text=" + encodeURIComponent(msg));
@@ -379,22 +419,31 @@
     ev.preventDefault();
     var q = input.value.trim(); if(!q) return;
     input.value = ""; quitarOpciones(); burbuja(q, "yo"); bajar();
-    var t = buscar(q);
-    setTimeout(function(){
-      if(t && t.menu){ burbuja(t.a, "bot"); menu(); }
+    var sal = saludoDe(q), resto = sal ? sal.resto : q;
+    var t = resto.replace(/[\s¿?¡!.,;:]+/g, "") ? buscar(resto) : null;
+    var previo = sal ? "<p>" + sal.eco + (sal.comoEstas ? C(" Muy bien, gracias por preguntar 😊"," Molt bé, gràcies per preguntar 😊") : "") + "</p>" : "";
+    escribiendo(function(){
+      if(sal && !t && !resto.replace(/[\s¿?¡!.,;:]+/g, "")){
+        burbuja(previo.replace("</p>", (sal && sal.comoEstas) ? "</p>" : " 😊 Gracias por escribirnos.</p>") + C("<p>¿En qué te puedo ayudar? Escríbeme tu duda con tus palabras o elige una de estas:</p>","<p>En què et puc ajudar? Escriu-me el teu dubte amb les teves paraules o tria'n una d'aquestes:</p>"), "bot");
+        menu(); medir("asistente-saludo"); return;
+      }
+      if(t && t.corto){
+        burbuja(previo + t.a, "bot");
+        opciones([enlaceWa(null), boton(T.otra, function(){ quitarOpciones(); menu(); })]);
+        medir("asistente-" + t.id);
+      }
       else if(t && t.preguntar){
-        burbuja(t.a, "bot");
+        burbuja(previo + (EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + t.a, "bot");
         opciones([enlacePregunta(q), boton(T.otra, function(){ quitarOpciones(); menu(); })]);
         medir("asistente-" + t.id);
       }
-      else if(t){ responder(t); }
+      else if(t){ responder(t, previo); }
       else{
-        burbuja("<p>" + T.nolose + "</p>", "bot");
+        burbuja(previo + "<p>" + T.nolose + "</p>", "bot");
         opciones([enlacePregunta(q), boton(T.otra, function(){ quitarOpciones(); menu(); })]);
         medir("asistente-sin-respuesta");
       }
-      bajar();
-    }, 260);
+    });
   });
 
   var empezado = false;
@@ -402,7 +451,7 @@
     panel.hidden = false;
     requestAnimationFrame(function(){ raiz.classList.add("as-abierto"); });
     btn.setAttribute("aria-expanded", "true");
-    if(!empezado){ empezado = true; burbuja("<p>" + T.hola + "</p>", "bot"); menu(); log.scrollTop = 0; medir("asistente-abrir"); }
+    if(!empezado){ empezado = true; burbuja("<p>" + SALUDO_HORA[franja()] + T.hola + "</p>", "bot"); menu(); log.scrollTop = 0; medir("asistente-abrir"); }
     setTimeout(function(){ if(matchMedia("(min-width:621px)").matches) input.focus(); }, 250);
   }
   function cerrar(){
