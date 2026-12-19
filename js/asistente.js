@@ -122,6 +122,7 @@
     sub: C("Respuestas rápidas. Para tu caso, te atiende una persona por WhatsApp.","Respostes ràpides. Per al teu cas, t'atén una persona per WhatsApp."),
     hola: C(" 👋 Soy el asistente automático de la Clínica Dental Florida, de los doctores Vilà. Te ayudo con las dudas más habituales y, si lo prefieres, te paso con una persona del equipo. ¿En qué te puedo ayudar?"," 👋 Sóc l'assistent automàtic de la Clínica Dental Florida, dels doctors Vilà. T'ajudo amb els dubtes més habituals i, si ho prefereixes, et passo amb una persona de l'equip. En què et puc ajudar?"),
     otra: C("Otra pregunta","Una altra pregunta"),
+    faq: C("Preguntas frecuentes","Preguntes freqüents"),
     cita: C("Pedir cita por WhatsApp","Demanar cita per WhatsApp"),
     llamar: C("Llamar al " + TEL_TXT,"Trucar al " + TEL_TXT),
     escribe: C("Escribe tu pregunta…","Escriu la teva pregunta…"),
@@ -177,6 +178,12 @@
   ".as-opts .as-wa{background:#11704F;border-color:#11704F;color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:7px}" +
   ".as-opts .as-wa:hover{background:#0C5A3F}.as-opts .as-wa svg{width:17px;height:17px}" +
   ".as-opts .as-tel{border-color:#2B2D35;font-weight:600}" +
+  ".as-faq{width:100%}" +
+  ".as-opts .as-faq-b{display:inline-flex;align-items:center;gap:8px;border-color:#4B3FC4;color:#4B3FC4;font-weight:600}" +
+  ".as-faq-b span{display:inline-block;transition:transform .2s ease}" +
+  ".as-faq-on .as-faq-b span{transform:rotate(180deg)}" +
+  ".as-faq-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}" +
+  ".as-faq-l[hidden]{display:none}" +
   ".as-form{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid #DFDEE6;background:#fff}" +
   ".as-form input{flex:1;min-width:0;border:1.5px solid #DFDEE6;border-radius:999px;padding:10px 14px;font:400 16px/1.2 'Archivo',system-ui,sans-serif;color:#2B2D35;background:#F5F5F7}" +
   ".as-form input:focus{outline:none;border-color:#4B3FC4;background:#fff}" +
@@ -281,8 +288,24 @@
   }
   function quitarOpciones(){ [].slice.call(log.querySelectorAll(".as-opts")).forEach(function(o){ o.remove(); }); }
 
-  function menu(){
-    opciones(TEMAS.map(function(t){ return boton(t.q, function(){ elegir(t, true); }); }));
+  /* Las preguntas frecuentes van plegadas en un desplegable: así el saludo queda a la vista
+     y el chat invita a escribir, no a leer una lista. Con «Otra pregunta» se abre ya desplegado. */
+  function menu(abierto){
+    var cont = document.createElement("div"); cont.className = "as-faq";
+    var b = document.createElement("button"); b.type = "button"; b.className = "as-faq-b";
+    b.innerHTML = T.faq + ' <span aria-hidden="true">▾</span>';
+    var lista = document.createElement("div"); lista.className = "as-faq-l";
+    TEMAS.forEach(function(t){ lista.appendChild(boton(t.q, function(){ elegir(t, true); })); });
+    function poner(si){
+      lista.hidden = !si; b.setAttribute("aria-expanded", si ? "true" : "false");
+      cont.classList.toggle("as-faq-on", si);
+    }
+    b.addEventListener("click", function(){
+      var si = lista.hidden; poner(si);
+      if(si){ log.scrollTop += cont.getBoundingClientRect().top - log.getBoundingClientRect().top - 12; medir("asistente-frecuentes"); }
+    });
+    cont.appendChild(b); cont.appendChild(lista); poner(!!abierto);
+    opciones([cont]);
   }
   function textoDe(t, previo){
     var cuerpo = t.a, enlace = "", m = cuerpo.match(/(<p><a [^>]*>[^<]*<\/a><\/p>)$/);
@@ -293,7 +316,7 @@
     hablar(textoDe(t, previo), function(){
       var lista = [enlaceWa(t.tema)];
       if(t.llamar) lista.push(enlaceTel());
-      lista.push(boton(T.otra, function(){ quitarOpciones(); menu(); }));
+      lista.push(boton(T.otra, function(){ quitarOpciones(); menu(true); }));
       opciones(lista);
     }, yaEscribiendo);
     medir("asistente-" + t.id);
@@ -523,9 +546,9 @@
     var sal = saludoDe(q), resto = sal ? sal.resto : q;
     var t = resto.replace(/[\s¿?¡!.,;:]+/g, "") ? buscar(resto) : null;
     var previo = sal ? "<p>" + sal.eco + (sal.comoEstas ? C(" Muy bien, gracias por preguntar.", " Molt bé, gràcies per preguntar.") : "") + "</p>" : "";
-    var otra = function(){ return boton(T.otra, function(){ quitarOpciones(); menu(); }); };
+    var otra = function(){ return boton(T.otra, function(){ quitarOpciones(); menu(true); }); };
     if(sal && !t && !resto.replace(/[\s¿?¡!.,;:]+/g, "")){
-      hablar(previo.replace("</p>", (sal && sal.comoEstas) ? "</p>" : C(" Gracias por escribirnos.</p>"," Gràcies per escriure'ns.</p>")) + C("<p>¿En qué te puedo ayudar? Cuéntamelo con tus palabras o elige una de estas dudas:</p>","<p>En què et puc ajudar? Explica-m'ho amb les teves paraules o tria un d'aquests dubtes:</p>"), menu);
+      hablar(previo.replace("</p>", (sal && sal.comoEstas) ? "</p>" : C(" Gracias por escribirnos.</p>"," Gràcies per escriure'ns.</p>")) + C("<p>¿En qué te puedo ayudar? Escríbeme tu duda con tus palabras.</p>","<p>En què et puc ajudar? Escriu-me el teu dubte amb les teves paraules.</p>"), menu);
       medir("asistente-saludo"); return;
     }
     if(t){ fallos = 0; }
