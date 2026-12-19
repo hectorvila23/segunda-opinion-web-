@@ -32,20 +32,20 @@
     var d = ahoraMadrid(), dia = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
     var laborable = dia >= 1 && dia <= 5;
     if(laborable && ((m >= 540 && m < 780) || (m >= 960 && m < 1200)))
-      return C("<p>Ahora mismo estamos abiertos: si lo necesitas, <b>llámanos y te atendemos</b>.</p>","<p>Ara mateix som oberts: si ho necessites, <b>truca'ns i t'atenem</b>.</p>");
+      return C("<p class=\"as-estado\">Ahora mismo estamos abiertos: si lo prefieres, llámanos y te atendemos.</p>","<p class=\"as-estado\">Ara mateix som oberts: si ho prefereixes, truca'ns i t'atenem.</p>");
     var cuando;
     if(laborable && m < 540) cuando = C("hoy a las 9:00","avui a les 9:00");
     else if(laborable && m >= 780 && m < 960) cuando = C("a las 16:00","a les 16:00");
     else if(dia >= 1 && dia <= 4) cuando = C("mañana a las 9:00","demà a les 9:00");
     else cuando = C("el lunes a las 9:00","dilluns a les 9:00");
-    return C("<p>Ahora mismo la clínica está cerrada. Escríbenos por WhatsApp y lo leemos en cuanto abramos, " + cuando + ".</p><p>Si el dolor no se calma mientras tanto, en Cataluña puedes llamar al <b>061 (Salut Respon)</b>: te orientan sobre si puedes esperar o a qué centro ir.</p>",
-             "<p>Ara mateix la clínica és tancada. Escriu-nos per WhatsApp i ho llegim tan bon punt obrim, " + cuando + ".</p><p>Si el dolor no es calma mentrestant, a Catalunya pots trucar al <b>061 (Salut Respon)</b>: t'orienten sobre si pots esperar o a quin centre anar.</p>");
+    return C("<p class=\"as-estado\">Ahora la clínica está cerrada: lo que nos mandes por WhatsApp lo leemos " + cuando + ".</p><p>Si el dolor no se calma mientras tanto, en Cataluña puedes llamar al <b>061 (Salut Respon)</b>: te orientan sobre si puedes esperar o a qué centro ir.</p>",
+             "<p class=\"as-estado\">Ara la clínica és tancada: el que ens enviïs per WhatsApp ho llegim " + cuando + ".</p><p>Si el dolor no es calma mentrestant, a Catalunya pots trucar al <b>061 (Salut Respon)</b>: t'orienten sobre si pots esperar o a quin centre anar.</p>");
   }
   var URGENTES = { hoy:1, dolor:1, grave:1, roto:1, medicacion:1, "implante-mal":1, "post-trat":1, esperar:1 };
 
   var EMPATIA = {
     dolor:C("Vaya, siento mucho que tengas dolor. Te ayudo.","Vaja, sento molt que tinguis dolor. T'ajudo."),
-    medicacion:C("Vaya, siento mucho que tengas dolor. Te cuento.","Vaja, sento molt que tinguis dolor. T'explico."),
+    medicacion:C("Vaya, siento mucho que tengas dolor. Te ayudo.","Vaja, sento molt que tinguis dolor. T'ajudo."),
     grave:C("Lo siento mucho. Esto conviene mirarlo pronto.","Ho sento molt. Això convé mirar-ho aviat."),
     roto:C("¡Vaya faena! No te preocupes, te ayudamos.","Quina mala sort! No pateixis, t'ajudem."),
     "implante-mal":C("Entiendo que te preocupe. Te ayudamos.","Entenc que et preocupi. T'ajudem."),
@@ -77,8 +77,8 @@
 
     { id:"dolor", q:C("Tengo dolor o es urgente","Tinc dolor o és urgent"),
       a:C(
-        "<p><b>Escríbenos o llámanos</b>: intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p><p>Nuestro horario es de lunes a viernes, de 9:00 a 13:00 y de 16:00 a 20:00.</p><p class=\"as-aviso\">Si tienes fiebre alta, la cara muy hinchada o te cuesta tragar o respirar, no esperes: ve a urgencias o llama al 112.</p>",
-        "<p><b>Escriu-nos o truca'ns</b>: intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p><p>El nostre horari és de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 20:00.</p><p class=\"as-aviso\">Si tens febre alta, la cara molt inflada o et costa empassar o respirar, no esperis: ves a urgències o truca al 112.</p>"),
+        "<p>Intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p><p>Nuestro horario es de lunes a viernes, de 9:00 a 13:00 y de 16:00 a 20:00.</p><p class=\"as-aviso\">Si tienes fiebre alta, la cara muy hinchada o te cuesta tragar o respirar, no esperes: ve a urgencias o llama al 112.</p>",
+        "<p>Intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p><p>El nostre horari és de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 20:00.</p><p class=\"as-aviso\">Si tens febre alta, la cara molt inflada o et costa empassar o respirar, no esperis: ves a urgències o truca al 112.</p>"),
       tema:C("urgencia","urgència"), llamar:true },
 
     { id:"donde", q:C("¿Dónde estáis y qué horario tenéis?","On sou i quin horari teniu?"),
@@ -156,7 +156,8 @@
   ".as-panel{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + var(--as-bajo,0px));z-index:61;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px - var(--as-bajo,0px)));height:min(600px,calc(100dvh - 110px - var(--as-bajo,0px)));display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 24px 60px -18px rgba(35,36,43,.45),0 0 0 1px rgba(43,45,53,.06);overflow:hidden;font:400 .97rem/1.5 'Archivo',system-ui,sans-serif;color:#2B2D35;opacity:0;transform:translateY(16px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity .22s ease,transform .22s ease}" +
   ".as-abierto .as-panel{opacity:1;transform:none;pointer-events:auto}" +
   ".as-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;background:#2B2D35;color:#fff}" +
-  ".as-head .as-av{width:40px;height:40px;border-radius:50%;background:#DCD3FF;color:#2B2D35;display:grid;place-items:center;flex:none;font:500 1.15rem/1 'Bodoni Moda',Didot,Georgia,serif}" +
+  ".as-head .as-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}" +
+  ".as-head .as-av img{width:33px;height:33px;display:block}" +
   ".as-head b{display:block;font:500 1.12rem/1.15 'Bodoni Moda',Didot,Georgia,serif}" +
   ".as-head small{display:block;color:#C9C6D6;font-size:.8rem;line-height:1.3;margin-top:3px}" +
   ".as-x{margin-left:auto;align-self:flex-start;border:0;background:rgba(255,255,255,.1);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}" +
@@ -195,6 +196,7 @@
   ".as-panel{right:0;left:0;bottom:0;width:100%;height:min(88vh,640px);height:min(88dvh,640px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}" +
   "@media (prefers-reduced-motion:reduce){.as-btn,.as-panel,.as-m,.as-opts{transition:none!important;animation:none!important}}";
 
+  var LOGO = window.ASISTENTE_LOGO || "/img/logo-vila-v.svg";
   var ICO_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg>';
   var ICO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICO_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
@@ -208,7 +210,7 @@
     '<button class="as-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="as-ico">' + ICO_CHAT + '</span><span class="as-dot" aria-hidden="true"></span><span class="as-txt">' + T.abrir + '<span class="as-txt-l">' + T.abrir2 + '</span></span></button>' +
     '<div class="as-tease" role="button" tabindex="0" hidden><b>' + T.tease1 + '</b>' + T.tease2 + '<button class="as-tx" type="button" aria-label="' + T.cerrarTease + '">' + ICO_X + '</button></div>' +
     '<section class="as-panel" role="dialog" aria-modal="false" aria-label="' + T.titulo + '" hidden>' +
-      '<header class="as-head"><span class="as-av" aria-hidden="true">V</span><div><b>' + T.titulo + '</b><small>' + T.sub + '</small></div><button class="as-x" type="button" aria-label="' + T.cerrar + '">' + ICO_X + '</button></header>' +
+      '<header class="as-head"><span class="as-av" aria-hidden="true"><img src="' + LOGO + '" alt="" width="40" height="40"></span><div><b>' + T.titulo + '</b><small>' + T.sub + '</small></div><button class="as-x" type="button" aria-label="' + T.cerrar + '">' + ICO_X + '</button></header>' +
       '<div class="as-log" aria-live="polite"></div>' +
       '<form class="as-form" autocomplete="off"><input type="text" name="q" maxlength="300" aria-label="' + T.escribe + '" placeholder="' + T.escribe + '"><button type="submit" aria-label="' + T.enviar + '">' + ICO_SEND + '</button></form>' +
       '<p class="as-pie">' + T.aviso + '</p>' +
@@ -307,10 +309,19 @@
     cont.appendChild(b); cont.appendChild(lista); poner(!!abierto);
     opciones([cont]);
   }
+  var dicho = {};
+  function sinRepetir(html){
+    var tmp = document.createElement("div"); tmp.innerHTML = html;
+    [].slice.call(tmp.children).forEach(function(el){
+      var clave = el.classList.contains("as-estado") ? "estado" : el.textContent.replace(/\s+/g, " ").trim();
+      if(dicho[clave]) el.remove(); else dicho[clave] = 1;
+    });
+    return tmp.innerHTML || C("<p>Como te comentaba, lo mejor es que lo vea alguien del equipo.</p>","<p>Com et deia, el millor és que ho vegi algú de l'equip.</p>");
+  }
   function textoDe(t, previo){
     var cuerpo = t.a, enlace = "", m = cuerpo.match(/(<p><a [^>]*>[^<]*<\/a><\/p>)$/);
     if(m && URGENTES[t.id]){ enlace = m[1]; cuerpo = cuerpo.slice(0, -enlace.length); }
-    return (previo || "") + (EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + cuerpo + (URGENTES[t.id] ? estadoAhora() : "") + enlace;
+    return (previo || "") + sinRepetir((EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + cuerpo + (URGENTES[t.id] ? estadoAhora() : "") + enlace);
   }
   function responder(t, previo, yaEscribiendo){
     hablar(textoDe(t, previo), function(){
@@ -357,16 +368,16 @@
           "<p>És un dubte molt normal. A la visita el doctor t'explica com és el tractament pas a pas, què notaràs i com ho fem perquè estiguis còmode. Si vols, pregunta'ns-ho abans per WhatsApp.</p>"),
       tema:C("dudas sobre el tratamiento","dubtes sobre el tractament"), preguntar:true },
     { id:"implante-mal", re:/(implant.{0,40}(mueve|mou|duel|dolor|fa mal|suelt|solt|cay|caig|infla|hinch))|((mueve|mou|duel|fa mal|suelt|solt).{0,40}implant)/,
-      a:C("<p>Un implante que se mueve o duele hay que revisarlo pronto, aunque te lo pusieran en otra clínica. <b>Escríbenos o llámanos</b> y te buscamos hueco.</p><p><a href=\"/blog/me-duele-o-se-mueve-un-implante.html\">Me duele o se mueve un implante</a></p>" + AVISO_GRAVE,
-          "<p>Un implant que es mou o fa mal s'ha de revisar aviat, encara que te'l posessin en una altra clínica. <b>Escriu-nos o truca'ns</b> i et busquem forat.</p><p><a href=\"/blog/me-duele-o-se-mueve-un-implante.html\">Em fa mal o es mou un implant (en castellà)</a></p>" + AVISO_GRAVE),
+      a:C("<p>Un implante que se mueve o duele hay que revisarlo pronto, aunque te lo pusieran en otra clínica. Te buscamos hueco pronto.</p><p><a href=\"/blog/me-duele-o-se-mueve-un-implante.html\">Me duele o se mueve un implante</a></p>" + AVISO_GRAVE,
+          "<p>Un implant que es mou o fa mal s'ha de revisar aviat, encara que te'l posessin en una altra clínica. Et busquem forat aviat.</p><p><a href=\"/blog/me-duele-o-se-mueve-un-implante.html\">Em fa mal o es mou un implant (en castellà)</a></p>" + AVISO_GRAVE),
       tema:C("implante","implant"), llamar:true },
     { id:"persona", re:/(hablar con (una persona|alguien|el doctor|la doctora|un humano|recepcion|el dentista)|persona real|eres (un |una )?(robot|bot|humano|persona|ia|maquina)|ets (un |una )?(robot|bot|huma|persona)|parlar amb (una persona|algu))/,
       a:C("<p>Soy un asistente automático: te ayudo con las dudas más habituales.</p><p>Si prefieres hablar con una persona del equipo, escríbenos por WhatsApp o llámanos y te atienden en horario de clínica.</p>",
           "<p>Sóc un assistent automàtic: t'ajudo amb els dubtes més habituals.</p><p>Si prefereixes parlar amb una persona de l'equip, escriu-nos per WhatsApp o truca'ns i t'atenen en horari de clínica.</p>"),
       tema:C("hablar con una persona","parlar amb una persona"), llamar:true },
     { id:"post-trat", re:/((me (hicieron|han hecho|hice|pusieron|han puesto|sacaron|han sacado|quitaron|han quitado|empastaron|rebajaron|dieron)|despues de|desde (el|la|que me)|tras (el|la)|em van (fer|posar|treure)|m han (fet|posat|tret)|despres de).{0,40}(empaste|relleno|endodon|conducto|corona|funda|extracc|muela|queixal|diente|dent |implante|implant|ferula|limpieza|neteja|ortodon|bracket|puente))/,
-      a:C("<p>Sin verte no podemos decirte si lo que notas es lo esperable en tu caso, y no queremos tranquilizarte ni asustarte sin motivo.</p><p>Escríbenos y te lo miramos, tanto si te lo hicimos nosotros como si fue en otra clínica.</p><p>Si las molestias van a más, hay hinchazón o fiebre, no esperes y llámanos.</p><p><a href=\"/blog/me-duele-una-corona-o-un-empaste-reciente.html\">Molestias después de un empaste o una corona</a></p>",
-          "<p>Sense veure't no et podem dir si el que notes és l'esperable en el teu cas, i no et volem tranquil·litzar ni espantar sense motiu.</p><p>Escriu-nos i t'ho mirem, tant si t'ho vam fer nosaltres com si va ser en una altra clínica.</p><p>Si les molèsties van a més, hi ha inflor o febre, no esperis i truca'ns.</p>"),
+      a:C("<p>Sin verte no podemos decirte si lo que notas es lo esperable en tu caso, y no queremos tranquilizarte ni asustarte sin motivo.</p><p>Lo mejor es que te lo miremos, tanto si te lo hicimos nosotros como si fue en otra clínica. Y si las molestias van a más, hay hinchazón o fiebre, no lo dejes pasar.</p><p><a href=\"/blog/me-duele-una-corona-o-un-empaste-reciente.html\">Molestias después de un empaste o una corona</a></p>",
+          "<p>Sense veure't no et podem dir si el que notes és l'esperable en el teu cas, i no et volem tranquil·litzar ni espantar sense motiu.</p><p>El millor és que t'ho mirem, tant si t'ho vam fer nosaltres com si va ser en una altra clínica. I si les molèsties van a més, hi ha inflor o febre, no ho deixis córrer.</p>"),
       tema:C("molestias después de un tratamiento","molèsties després d'un tractament"), llamar:true },
     { id:"esperar", re:/(puedo esperar|aguantar hasta|esperar (al|a la|hasta)|ya no (me )?duele|se me ha (pasado|quitado|calmado)|se (quita|pasa|cura) solo|puc esperar|ja no em fa mal|s ha passat)/,
       a:C("<p>Depende de lo que notes. Si hay hinchazón, fiebre o un dolor fuerte que no se calma, no esperes.</p><p>Si se ha roto un trozo y no duele, no suele ser una urgencia de noche, pero pide cita en pocos días para que no vaya a más.</p><p>Y ojo: que el dolor se calme no siempre quiere decir que el problema se haya resuelto. Mejor que te lo miremos.</p>",
@@ -383,30 +394,30 @@
       tema:C("salud","salut"), preguntar:true },
     { id:"medicacion", re:/(tomar|tornar|tomo |me tomo|prendre|prenc|que (me )?(puedo|puc) (hacer|fer) (para|per) el dolor|algo para el dolor|alguna cosa per al dolor|pastill|ibuprof|paracetamol|nolotil|enantyum|dexketo|aspirin|antibiot|amoxicil|analgesic|calmante|antiinflam|medicament|medicina|farmac|dosis)/,
       a:C(
-        "<p>Por aquí no podemos decirte qué medicamento tomar: depende de tu salud, de tus alergias y de lo que ya tomes.</p><p>Si tomas algún analgésico habitualmente y sabes que te sienta bien, puedes tomarlo según su prospecto. Si tienes dudas, <b>pregunta en la farmacia</b>. No tomes antibióticos por tu cuenta ni pongas aspirinas sobre la encía.</p><p>Lo importante es quitar la causa del dolor: <b>escríbenos o llámanos</b> e intentamos darte cita el mismo día o el siguiente.</p>" + AVISO_GRAVE,
-        "<p>Per aquí no et podem dir quin medicament prendre: depèn de la teva salut, de les teves al·lèrgies i del que ja prenguis.</p><p>Si prens algun analgèsic habitualment i saps que et va bé, pots prendre'l segons el prospecte. Si tens dubtes, <b>pregunta a la farmàcia</b>. No prenguis antibiòtics pel teu compte ni posis aspirines sobre la geniva.</p><p>El més important és treure la causa del dolor: <b>escriu-nos o truca'ns</b> i intentem donar-te cita el mateix dia o l'endemà.</p>" + AVISO_GRAVE),
+        "<p>Por aquí no podemos decirte qué medicamento tomar: depende de tu salud, de tus alergias y de lo que ya tomes.</p><p>Si tomas algún analgésico habitualmente y sabes que te sienta bien, puedes tomarlo según su prospecto. Si tienes dudas, <b>pregunta en la farmacia</b>. No tomes antibióticos por tu cuenta ni pongas aspirinas sobre la encía.</p><p>Lo importante es quitar la causa del dolor: intentamos darte cita el mismo día o el siguiente.</p>" + AVISO_GRAVE,
+        "<p>Per aquí no et podem dir quin medicament prendre: depèn de la teva salut, de les teves al·lèrgies i del que ja prenguis.</p><p>Si prens algun analgèsic habitualment i saps que et va bé, pots prendre'l segons el prospecte. Si tens dubtes, <b>pregunta a la farmàcia</b>. No prenguis antibiòtics pel teu compte ni posis aspirines sobre la geniva.</p><p>El més important és treure la causa del dolor: intentem donar-te cita el mateix dia o l'endemà.</p>" + AVISO_GRAVE),
       tema:C("dolor","dolor"), llamar:true },
     { id:"roto", re:/(roto|rota|se me (ha )?(cayo|caido|roto|rompio|partio) (un |una |el |la )?(trozo|trocito|cacho|pedazo|diente|muela|empaste|corona)|trozo de (diente|muela)|trocito|partid|trencad|se me ha (caido|salido|roto|soltado)|se m ha (caigut|trencat)|caido|caigut|suelt|corona .*(cay|caig)|empaste .*(cay|caig))/,
       a:C(
-        "<p><b>Escríbenos o llámanos</b> y te buscamos hueco pronto. Si se te ha caído una corona o un trozo, guárdalo y tráelo; no lo pegues con pegamentos de casa.</p><p>Si se te ha salido un diente entero por un golpe, llámanos ya: cuanto antes llegues, mejor.</p>" + URG,
-        "<p><b>Escriu-nos o truca'ns</b> i et busquem forat aviat. Si t'ha caigut una corona o un tros, guarda'l i porta'l; no l'enganxis amb coles de casa.</p><p>Si t'ha sortit una dent sencera per un cop, truca'ns ja: com més aviat arribis, millor.</p>" + URG),
+        "<p>Te buscamos hueco pronto. Si se te ha caído una corona o un trozo, guárdalo y tráelo; no lo pegues con pegamentos de casa.</p><p>Si se te ha salido un diente entero por un golpe, no esperes: cuanto antes llegues, mejor.</p>" + URG,
+        "<p>Et busquem forat aviat. Si t'ha caigut una corona o un tros, guarda'l i porta'l; no l'enganxis amb coles de casa.</p><p>Si t'ha sortit una dent sencera per un cop, no esperis: com més aviat arribis, millor.</p>" + URG),
       tema:C("diente roto","dent trencada"), llamar:true },
     { id:"encias", re:/(sangr|sagn|encia|geniva|periodon|piorrea|se me mueve|se mou|mal aliento|mal ale|halitos)/,
-      a:C("<p>Conviene que te lo mire el dentista o la higienista: así sabemos de dónde viene y qué necesitas. <b>Escríbenos y te damos cita.</b></p><p>Si además tienes dolor fuerte o hinchazón, dínoslo y te buscamos hueco antes.</p>",
-          "<p>Convé que t'ho miri el dentista o la higienista: així sabem d'on ve i què necessites. <b>Escriu-nos i et donem cita.</b></p><p>Si a més tens dolor fort o inflor, digues-nos-ho i et busquem forat abans.</p>"),
+      a:C("<p>Conviene que te lo mire el dentista o la higienista: así sabemos de dónde viene y qué necesitas.</p><p>Si además tienes dolor fuerte o hinchazón, dínoslo al pedir cita y te buscamos hueco antes.</p>",
+          "<p>Convé que t'ho miri el dentista o la higienista: així sabem d'on ve i què necessites.</p><p>Si a més tens dolor fort o inflor, digues-nos-ho en demanar cita i et busquem forat abans.</p>"),
       tema:C("encías","genives") },
     { id:"dolor", re:/(urgen|duel|doler|dolor|fa mal|fan mal|molest|sensib|muela del juicio|queixal del seny|punzad)/,
       a:C(
-        "<p><b>Escríbenos o llámanos</b>: intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p>" + AVISO_GRAVE + URG,
-        "<p><b>Escriu-nos o truca'ns</b>: intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p>" + AVISO_GRAVE + URG),
+        "<p>Intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p>" + AVISO_GRAVE + URG,
+        "<p>Intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p>" + AVISO_GRAVE + URG),
       tema:C("dolor","dolor"), llamar:true },
     { id:"juicio", re:/(muela del juicio|muelas del juicio|cordal|queixal del seny|queixals del seny)/,
       a:C("<p>No siempre hay que sacarlas: depende de cómo estén y de si dan problemas, y eso se ve en la exploración y con una radiografía.</p><p>Si quieres, te las miramos y te explicamos con calma qué conviene en tu caso.</p>",
           "<p>No sempre cal treure'ls: depèn de com estiguin i de si donen problemes, i això es veu a l'exploració i amb una radiografia.</p><p>Si vols, te'ls mirem i t'expliquem amb calma què convé en el teu cas.</p>"),
       tema:C("muela del juicio","queixal del seny") },
     { id:"gestion-cita", re:/((cambiar|anular|cancelar|mover|aplazar|retrasar|adelantar|canviar|anul|cancel|ajornar).{0,25}cita)|(cita.{0,40}(cambiar|cambiarla|anular|anularla|cancelar|cancelarla|mover|moverla|canviar|anul))|(llego tarde|arribo tard)/,
-      a:C("<p>Para cambiar o anular tu cita, <b>escríbenos por WhatsApp</b> o llámanos y recepción te lo gestiona.</p>",
-          "<p>Per canviar o anul·lar la teva cita, <b>escriu-nos per WhatsApp</b> o truca'ns i recepció t'ho gestiona.</p>"),
+      a:C("<p>Eso te lo gestiona recepción: con el botón de abajo le llega tu mensaje por WhatsApp.</p>",
+          "<p>Això t'ho gestiona recepció: amb el botó de sota li arriba el teu missatge per WhatsApp.</p>"),
       tema:C("cambiar mi cita","canviar la meva cita"), preguntar:true, llamar:true },
     { id:"tramites", re:/(enviar|mandar|enviais|envieu|por email|por correo|per correu|justificante|justificant|factura|certificado|certificat|trabajar con vosotros|treballar amb vosaltres|curriculum|empleo|feina)/,
       a:C("<p>Eso te lo gestiona directamente recepción. Pídelo por WhatsApp y te contestan en horario de clínica.</p>",
@@ -469,8 +480,8 @@
           "<p><b>Sí.</b> L'ortodòncia la porta el <b>Dr. Eduard Vilà</b>, amb brackets o alineadors invisibles. Si vas començar en una altra clínica i va quedar a mitges, revisem el teu cas per veure com continuar-la.</p><p><a href=\"" + CASOS + "ortodoncia.html\">Acabar l'ortodòncia en una altra clínica</a></p>"),
       tema:C("ortodoncia","ortodòncia") },
     { id:"ninos", re:/(nino|nina|hijo|hija|crio|bebe|infantil|pediatr| nen | nena |fill |filla )/,
-      a:C("<p><b>Sí.</b> El área infantil la lleva el <b>Dr. Eduard Vilà</b>. Escríbenos y te damos cita para tu hijo o hija.</p>",
-          "<p><b>Sí.</b> L'àrea infantil la porta el <b>Dr. Eduard Vilà</b>. Escriu-nos i et donem cita per al teu fill o filla.</p>"),
+      a:C("<p><b>Sí.</b> El área infantil la lleva el <b>Dr. Eduard Vilà</b>. Cuando quieras, te damos cita para tu hijo o hija.</p>",
+          "<p><b>Sí.</b> L'àrea infantil la porta el <b>Dr. Eduard Vilà</b>. Quan vulguis, et donem cita per al teu fill o filla.</p>"),
       tema:C("niños","nens") },
     { id:"sacar", re:/(sacar|extraer|extracc|arrancar|treure|extreure)/,
       a:C("<p>Antes de sacar un diente vale la pena saber si se puede salvar. En la visita lo revisamos y te explicamos las opciones con calma.</p><p><a href=\"" + CASOS + "sacar-un-diente.html\">Me quieren sacar un diente</a></p>",
@@ -482,8 +493,8 @@
       tema:C("miedo al dentista","por al dentista") },
     { id:"como", re:/(como funciona|com funciona|en que consiste|en que consisteix|segunda opinion|segona opinio)/, tema:"como" },
     { id:"es-normal", re:/( es normal | es normal$| sera normal| es grave| es malo| es preocupante| es normal que| es greu| es dolent)/,
-      a:C("<p>Es una pregunta muy habitual, pero la respuesta depende de cada caso y sin verte no podemos saberlo.</p><p>Escríbenos contándonos lo que notas y te decimos si conviene que vengas pronto.</p>",
-          "<p>És una pregunta molt habitual, però la resposta depèn de cada cas i sense veure't no ho podem saber.</p><p>Escriu-nos explicant el que notes i et diem si convé que vinguis aviat.</p>"),
+      a:C("<p>Es una pregunta muy habitual, pero la respuesta depende de cada caso y sin verte no podemos saberlo.</p><p>Cuéntanos lo que notas y te decimos si conviene que vengas pronto.</p>",
+          "<p>És una pregunta molt habitual, però la resposta depèn de cada cas i sense veure't no ho podem saber.</p><p>Explica'ns el que notes i et diem si convé que vinguis aviat.</p>"),
       tema:C("¿es normal?","és normal?"), preguntar:true },
     { id:"otros-trat", re:/(limpieza|neteja|blanque|carilla|faceta|estetic|funda|corona|empaste|endodon|nervio|nervi|protesis|dentadura|encia|geniva|periodon|piorrea|bruxis|ferula de descarga|caries|tratamiento|tractament|haceis|feu |trabajais)/,
       a:C("<p>Hacemos odontología general para adultos y niños. Para saber cómo trataríamos tu caso concreto, el doctor tiene que verte; si quieres, pregúntanos primero por WhatsApp.</p><p><a href=\"" + CASOS + "\">Casos que revisamos</a></p>",
