@@ -47,6 +47,8 @@
     dolor:C("Vaya, siento mucho que tengas dolor. Te ayudo.","Vaja, sento molt que tinguis dolor. T'ajudo."),
     medicacion:C("Vaya, siento mucho que tengas dolor. Te ayudo.","Vaja, sento molt que tinguis dolor. T'ajudo."),
     grave:C("Lo siento mucho. Esto conviene mirarlo pronto.","Ho sento molt. Això convé mirar-ho aviat."),
+    aparato:C("Vaya, qué rabia. Te cuento qué hacer.","Vaja, quina ràbia. T'explico què fer."),
+    "aparato-quitar":C("Vaya, qué rabia. Te cuento qué hacer.","Vaja, quina ràbia. T'explico què fer."),
     roto:C("¡Vaya faena! No te preocupes, te ayudamos.","Quina mala sort! No pateixis, t'ajudem."),
     "implante-mal":C("Entiendo que te preocupe. Te ayudamos.","Entenc que et preocupi. T'ajudem."),
     medias:C("Entiendo lo incómodo que es quedarse a medias. Te explico.","Entenc que és molt incòmode quedar-se a mitges. T'explico."),
@@ -314,14 +316,21 @@
     var tmp = document.createElement("div"); tmp.innerHTML = html;
     [].slice.call(tmp.children).forEach(function(el){
       var clave = el.classList.contains("as-estado") ? "estado" : el.textContent.replace(/\s+/g, " ").trim();
+      if(el.hasAttribute("data-c")) return;
       if(dicho[clave]) el.remove(); else dicho[clave] = 1;
     });
-    return tmp.innerHTML || C("<p>Como te comentaba, lo mejor es que lo vea alguien del equipo.</p>","<p>Com et deia, el millor és que ho vegi algú de l'equip.</p>");
+    return tmp.innerHTML;
   }
   function textoDe(t, previo){
     var cuerpo = t.a, enlace = "", m = cuerpo.match(/(<p><a [^>]*>[^<]*<\/a><\/p>)$/);
     if(m && URGENTES[t.id]){ enlace = m[1]; cuerpo = cuerpo.slice(0, -enlace.length); }
-    return (previo || "") + sinRepetir((EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + cuerpo + (URGENTES[t.id] ? estadoAhora() : "") + enlace);
+    var clave = "cuerpo:" + cuerpo;
+    if(dicho[clave]) return (previo || "") + C("<p>Como te comentaba, lo mejor es que lo vea alguien del equipo.</p>","<p>Com et deia, el millor és que ho vegi algú de l'equip.</p>");
+    dicho[clave] = 1;
+    var tmp = document.createElement("div"); tmp.innerHTML = cuerpo;
+    var extras = sinRepetir((EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + "<i data-c></i>" + (URGENTES[t.id] ? estadoAhora() : "") + enlace);
+    [].slice.call(tmp.children).forEach(function(el){ dicho[el.textContent.replace(/\s+/g, " ").trim()] = 1; });
+    return (previo || "") + extras.replace("<i data-c=\"\"></i>", cuerpo);
   }
   function responder(t, previo, yaEscribiendo){
     hablar(textoDe(t, previo), function(){
@@ -397,6 +406,14 @@
         "<p>Por aquí no podemos decirte qué medicamento tomar: depende de tu salud, de tus alergias y de lo que ya tomes.</p><p>Si tomas algún analgésico habitualmente y sabes que te sienta bien, puedes tomarlo según su prospecto. Si tienes dudas, <b>pregunta en la farmacia</b>. No tomes antibióticos por tu cuenta ni pongas aspirinas sobre la encía.</p><p>Lo importante es quitar la causa del dolor: intentamos darte cita el mismo día o el siguiente.</p>" + AVISO_GRAVE,
         "<p>Per aquí no et podem dir quin medicament prendre: depèn de la teva salut, de les teves al·lèrgies i del que ja prenguis.</p><p>Si prens algun analgèsic habitualment i saps que et va bé, pots prendre'l segons el prospecte. Si tens dubtes, <b>pregunta a la farmàcia</b>. No prenguis antibiòtics pel teu compte ni posis aspirines sobre la geniva.</p><p>El més important és treure la causa del dolor: intentem donar-te cita el mateix dia o l'endemà.</p>" + AVISO_GRAVE),
       tema:C("dolor","dolor"), llamar:true },
+    { id:"aparato", re:/((bracket|braquet|alambre|arco|filferro|ortodon|aparato fijo|aparell fix).{0,40}(cay|cai|caig|despeg|desenganx|solt|suelt|rot|romp|trenc|pinch|punx|clav|perd|mueve|mou|molest|fa mal|duel))|((cay|cai|caig|despeg|desenganx|solt|suelt|rot|romp|trenc|pinch|punx|clav|perd|mueve|mou|molest|fa mal|duel).{0,40}(bracket|braquet|alambre|arco|filferro))/,
+      a:C("<p>No suele ser una urgencia, pero conviene arreglarlo pronto para que la ortodoncia siga avanzando.</p><p>Si se te ha caído un bracket, guárdalo y tráelo. Si un alambre te pincha, puedes taparlo con cera de ortodoncia (la venden en farmacias) hasta que te veamos.</p><p>La ortodoncia la lleva el <b>Dr. Eduard Vilà</b>, y también te ayudamos si la empezaste en otra clínica.</p>",
+          "<p>No sol ser una urgència, però convé arreglar-ho aviat perquè l'ortodòncia continuï avançant.</p><p>Si t'ha caigut un bracket, guarda'l i porta'l. Si un filferro et punxa, el pots tapar amb cera d'ortodòncia (la venen a les farmàcies) fins que et vegem.</p><p>L'ortodòncia la porta el <b>Dr. Eduard Vilà</b>, i també t'ajudem si la vas començar en una altra clínica.</p>"),
+      tema:C("ortodoncia: bracket o alambre","ortodòncia: bracket o filferro") },
+    { id:"aparato-quitar", re:/((retenedor|retenidor|ferula|alinead|invisalign|aparato|aparell|placa).{0,40}(cay|cai|caig|despeg|desenganx|solt|suelt|rot|romp|trenc|pinch|punx|clav|perd|mueve|mou|molest|fa mal|duel))|((cay|cai|caig|despeg|desenganx|solt|suelt|rot|romp|trenc|pinch|punx|clav|perd|mueve|mou|molest|fa mal|duel).{0,40}(retenedor|retenidor|ferula|alinead|invisalign|aparato|aparell|placa))/,
+      a:C("<p>Tranquilo, tiene arreglo. Si se ha roto, guárdalo igualmente y tráelo.</p><p>Conviene que te veamos pronto para que los dientes no se muevan y no pierdas lo avanzado: dinos qué ha pasado al pedir cita y te buscamos hueco.</p>",
+          "<p>Tranquil, té arreglo. Si s'ha trencat, guarda'l igualment i porta'l.</p><p>Convé que et vegem aviat perquè les dents no es moguin i no perdis el que has avançat: digues-nos què ha passat en demanar cita i et busquem forat.</p>"),
+      tema:C("ortodoncia: retenedor o alineador","ortodòncia: retenidor o alineador") },
     { id:"roto", re:/(roto|rota|se me (ha )?(cayo|caido|roto|rompio|partio) (un |una |el |la )?(trozo|trocito|cacho|pedazo|diente|muela|empaste|corona)|trozo de (diente|muela)|trocito|partid|trencad|se me ha (caido|salido|roto|soltado)|se m ha (caigut|trencat)|caido|caigut|suelt|corona .*(cay|caig)|empaste .*(cay|caig))/,
       a:C(
         "<p>Te buscamos hueco pronto. Si se te ha caído una corona o un trozo, guárdalo y tráelo; no lo pegues con pegamentos de casa.</p><p>Si se te ha salido un diente entero por un golpe, no esperes: cuanto antes llegues, mejor.</p>" + URG,
