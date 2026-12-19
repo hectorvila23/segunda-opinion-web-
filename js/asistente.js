@@ -119,7 +119,7 @@
     tease2: C("Pregúntame aquí y te respondo al momento.","Pregunta'm aquí i et responc al moment."),
     cerrarTease: C("Ocultar mensaje","Amagar el missatge"),
     titulo: C("Asistente de la clínica","Assistent de la clínica"),
-    sub: C("Respuestas rápidas. Para tu caso, te atiende una persona por WhatsApp.","Respostes ràpides. Per al teu cas, t'atén una persona per WhatsApp."),
+    sub: C("Te contesto al momento las dudas más habituales.","Et contesto al moment els dubtes més habituals."),
     hola: C(" 👋 Soy el asistente automático de la Clínica Dental Florida, de los doctores Vilà. Te ayudo con las dudas más habituales y, si lo prefieres, te paso con una persona del equipo. ¿En qué te puedo ayudar?"," 👋 Sóc l'assistent automàtic de la Clínica Dental Florida, dels doctors Vilà. T'ajudo amb els dubtes més habituals i, si ho prefereixes, et passo amb una persona de l'equip. En què et puc ajudar?"),
     otra: C("Otra pregunta","Una altra pregunta"),
     faq: C("Preguntas frecuentes","Preguntes freqüents"),
