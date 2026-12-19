@@ -197,12 +197,20 @@
       log = raiz.querySelector(".as-log"), form = raiz.querySelector(".as-form"), input = form.querySelector("input");
 
   /* en móvil, por encima de la barra fija de WhatsApp/Llamar si la página la tiene */
+  /* ...y también por encima de la etiqueta «Powered by Netlify», que Netlify pone abajo a la derecha
+     y tapaba la burbuja (no deja pulsarla). */
   var mbar = document.querySelector(".mbar");
   function ajustar(){
     var h = (mbar && getComputedStyle(mbar).display !== "none") ? mbar.offsetHeight : 0;
+    var nl = document.getElementById("nl-badge-frame");
+    if(nl && getComputedStyle(nl).display !== "none") h = Math.max(h, nl.offsetHeight);
     raiz.style.setProperty("--as-bajo", h + "px");
   }
   ajustar(); addEventListener("resize", ajustar);
+  try{
+    var vigila = new MutationObserver(ajustar); vigila.observe(document.body, { childList:true });
+    setTimeout(function(){ vigila.disconnect(); ajustar(); }, 15000);
+  }catch(e){}
 
   function burbuja(html, quien){
     var d = document.createElement("div"); d.className = "as-m " + (quien === "yo" ? "as-yo" : "as-bot");
