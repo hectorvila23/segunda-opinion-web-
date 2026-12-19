@@ -27,6 +27,22 @@
   function franja(){ var h = new Date().getHours(); return h >= 6 && h < 13 ? "dia" : (h >= 13 && h < 21 ? "tarde" : "noche"); }
   var SALUDO_HORA = { dia:C("¡Buenos días!","Bon dia!"), tarde:C("¡Buenas tardes!","Bona tarda!"), noche:C("¡Buenas noches!","Bona nit!") };
   var DESPEDIDA_HORA = { dia:C("Que tengas un buen día.","Que tinguis un bon dia."), tarde:C("Que tengas una buena tarde.","Que tinguis una bona tarda."), noche:C("Que descanses.","Que descansis.") };
+  function ahoraMadrid(){ try{ return new Date(new Date().toLocaleString("en-US", { timeZone:"Europe/Madrid" })); }catch(e){ return new Date(); } }
+  function estadoAhora(){
+    var d = ahoraMadrid(), dia = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
+    var laborable = dia >= 1 && dia <= 5;
+    if(laborable && ((m >= 540 && m < 780) || (m >= 960 && m < 1200)))
+      return C("<p>Ahora mismo estamos abiertos: si lo necesitas, <b>llámanos y te atendemos</b>.</p>","<p>Ara mateix som oberts: si ho necessites, <b>truca'ns i t'atenem</b>.</p>");
+    var cuando;
+    if(laborable && m < 540) cuando = C("hoy a las 9:00","avui a les 9:00");
+    else if(laborable && m >= 780 && m < 960) cuando = C("a las 16:00","a les 16:00");
+    else if(dia >= 1 && dia <= 4) cuando = C("mañana a las 9:00","demà a les 9:00");
+    else cuando = C("el lunes a las 9:00","dilluns a les 9:00");
+    return C("<p>Ahora mismo la clínica está cerrada. Escríbenos por WhatsApp y lo leemos en cuanto abramos, " + cuando + ".</p><p>Si el dolor no se calma mientras tanto, en Cataluña puedes llamar al <b>061 (Salut Respon)</b>: te orientan sobre si puedes esperar o a qué centro ir.</p>",
+             "<p>Ara mateix la clínica és tancada. Escriu-nos per WhatsApp i ho llegim tan bon punt obrim, " + cuando + ".</p><p>Si el dolor no es calma mentrestant, a Catalunya pots trucar al <b>061 (Salut Respon)</b>: t'orienten sobre si pots esperar o a quin centre anar.</p>");
+  }
+  var URGENTES = { hoy:1, dolor:1, grave:1, roto:1, medicacion:1, "implante-mal":1, "post-trat":1, esperar:1 };
+
   var EMPATIA = {
     dolor:C("Vaya, siento mucho que tengas dolor. Te ayudo.","Vaja, sento molt que tinguis dolor. T'ajudo."),
     medicacion:C("Vaya, siento mucho que tengas dolor. Te cuento.","Vaja, sento molt que tinguis dolor. T'explico."),
@@ -34,15 +50,17 @@
     roto:C("¡Vaya faena! No te preocupes, te ayudamos.","Quina mala sort! No pateixis, t'ajudem."),
     "implante-mal":C("Entiendo que te preocupe. Te ayudamos.","Entenc que et preocupi. T'ajudem."),
     medias:C("Entiendo lo incómodo que es quedarse a medias. Te explico.","Entenc que és molt incòmode quedar-se a mitges. T'explico."),
-    miedo:C("Gracias por contárnoslo.","Gràcies per explicar-nos-ho."),
+    miedo:C("Gracias por contárnoslo. Le pasa a muchísima gente.","Gràcies per explicar-nos-ho. Li passa a moltíssima gent."),
+    "post-trat":C("Entiendo que te preocupe. Es una duda muy habitual después de un tratamiento.","Entenc que et preocupi. És un dubte molt habitual després d'un tractament."),
+    esperar:C("Es una duda muy razonable.","És un dubte molt raonable."),
     salud:C("Gracias por decírnoslo, es importante.","Gràcies per dir-nos-ho, és important.")
   };
 
   var TEMAS = [
     { id:"como", q:C("¿Cómo funciona la segunda opinión?","Com funciona la segona opinió?"),
       a:C(
-        "<p>Es muy sencillo:</p><ol><li><b>Nos escribes</b> por WhatsApp o nos llamas.</li><li><b>Vienes a la visita</b> con lo que tengas de tu clínica anterior (presupuesto, radiografías).</li><li><b>El doctor revisa tu caso</b> y te explica con calma qué ve y qué opciones tienes.</li></ol><p>Tú decides después, sin prisa ni compromiso.</p>",
-        "<p>És molt senzill:</p><ol><li><b>Ens escrius</b> per WhatsApp o ens truques.</li><li><b>Véns a la visita</b> amb el que tinguis de la teva clínica anterior (pressupost, radiografies).</li><li><b>El doctor revisa el teu cas</b> i t'explica amb calma què veu i quines opcions tens.</li></ol><p>Tu decideixes després, sense pressa ni compromís.</p>"),
+        "<p>Es muy sencillo:</p><ol><li><b>Nos escribes</b> por WhatsApp o nos llamas.</li><li><b>Vienes a la visita</b> con lo que tengas de tu clínica anterior (presupuesto, radiografías).</li><li><b>El doctor revisa tu caso</b> y te explica con calma qué ve y qué opciones tienes.</li></ol><p>Tú decides después, sin prisa ni compromiso. Y que sepas: pedir otra opinión no es desconfiar de nadie, es tu derecho.</p>",
+        "<p>És molt senzill:</p><ol><li><b>Ens escrius</b> per WhatsApp o ens truques.</li><li><b>Véns a la visita</b> amb el que tinguis de la teva clínica anterior (pressupost, radiografies).</li><li><b>El doctor revisa el teu cas</b> i t'explica amb calma què veu i quines opcions tens.</li></ol><p>Tu decideixes després, sense pressa ni compromís. I que sàpigues: demanar una altra opinió no és desconfiar de ningú, és el teu dret.</p>"),
       tema:C("cómo funciona","com funciona") },
 
     { id:"coste", q:C("¿Cuánto cuesta la valoración?","Quant costa la valoració?"),
@@ -98,13 +116,14 @@
     abrir: C("¿Dudas? Pregúntanos","Dubtes? Pregunta'ns"),
     titulo: C("Asistente de la clínica","Assistent de la clínica"),
     sub: C("Respuestas rápidas. Para tu caso, te atiende una persona por WhatsApp.","Respostes ràpides. Per al teu cas, t'atén una persona per WhatsApp."),
-    hola: C(" 👋 Soy el asistente de la Clínica Dental Florida, de los doctores Vilà. Estoy aquí para resolver tus dudas. ¿En qué te puedo ayudar?"," 👋 Sóc l'assistent de la Clínica Dental Florida, dels doctors Vilà. Sóc aquí per resoldre els teus dubtes. En què et puc ajudar?"),
+    hola: C(" 👋 Soy el asistente automático de la Clínica Dental Florida, de los doctores Vilà. Te ayudo con las dudas más habituales y, si lo prefieres, te paso con una persona del equipo. ¿En qué te puedo ayudar?"," 👋 Sóc l'assistent automàtic de la Clínica Dental Florida, dels doctors Vilà. T'ajudo amb els dubtes més habituals i, si ho prefereixes, et passo amb una persona de l'equip. En què et puc ajudar?"),
     otra: C("Otra pregunta","Una altra pregunta"),
     cita: C("Pedir cita por WhatsApp","Demanar cita per WhatsApp"),
     llamar: C("Llamar al " + TEL_TXT,"Trucar al " + TEL_TXT),
     escribe: C("Escribe tu pregunta…","Escriu la teva pregunta…"),
     enviar: C("Enviar","Enviar"),
-    nolose: C("No tengo una respuesta preparada para eso y prefiero no improvisar. Te contesta una persona del equipo: pulsa el botón y te llega a nuestro WhatsApp con tu pregunta ya escrita.","No tinc una resposta preparada per a això i prefereixo no improvisar. Et respon una persona de l'equip: prem el botó i et arriba al nostre WhatsApp amb la teva pregunta ja escrita."),
+    nolose2: C("Tampoco tengo esto preparado, perdona. Lo mejor es que hables directamente con el equipo: por WhatsApp o por teléfono, como te vaya mejor.","Tampoc tinc això preparat, perdona. El millor és que parlis directament amb l'equip: per WhatsApp o per telèfon, com et vagi millor."),
+    nolose: C("Esa no la tengo preparada y prefiero no contestarte cualquier cosa. Te la responde una persona del equipo: pulsa el botón y le llega por WhatsApp con tu pregunta ya escrita.","Aquesta no la tinc preparada i prefereixo no respondre qualsevol cosa. Te la respon una persona de l'equip: prem el botó i li arriba per WhatsApp amb la teva pregunta ja escrita."),
     enviarWa: C("Enviar mi pregunta por WhatsApp","Enviar la meva pregunta per WhatsApp"),
     tambien: C("Quizá te sirve esto:","Potser et serveix això:"),
     aviso: C("Información general: no sustituye la valoración del doctor.","Informació general: no substitueix la valoració del doctor."),
@@ -212,23 +231,54 @@
     var a = document.createElement("a"); a.className = "as-tel"; a.href = "tel:+34" + TEL;
     a.setAttribute("data-evento", "llamada-asistente"); a.textContent = T.llamar; return a;
   }
+  /* Como en un chat de verdad: respuestas en mensajes cortos (una o dos ideas), con «escribiendo…»
+     entre uno y otro y una pausa según lo largo que sea el texto. */
+  function trocear(html){
+    var tmp = document.createElement("div"); tmp.innerHTML = html;
+    var trozos = [], actual = "", largo = 0;
+    [].slice.call(tmp.children).forEach(function(el){
+      var solo = el.classList.contains("as-aviso") || (el.tagName === "P" && el.children.length === 1 && el.firstElementChild.tagName === "B" && el.textContent === el.firstElementChild.textContent);
+      var n = el.textContent.length;
+      if(solo || (actual && largo >= 60 && largo + n > 260)){ if(actual) trocos(); }
+      actual += el.outerHTML; largo += n;
+      if(solo) trocos();
+    });
+    if(actual) trocos();
+    function trocos(){ trozos.push(actual); actual = ""; largo = 0; }
+    return trozos.length ? trozos : [html];
+  }
+  function hablar(html, despues, yaEscribiendo){
+    var trozos = trocear(html), i = 0;
+    (function siguiente(){
+      var t = trozos[i++];
+      var mostrar = function(){ burbuja(t, "bot"); bajar(); if(i < trozos.length) siguiente(); else if(despues) despues(); };
+      if(i === 1 && yaEscribiendo) mostrar();
+      else escribiendo(mostrar, Math.min(1400, 450 + t.replace(/<[^>]+>/g, "").length * 6));
+    })();
+  }
   function quitarOpciones(){ [].slice.call(log.querySelectorAll(".as-opts")).forEach(function(o){ o.remove(); }); }
 
   function menu(){
     opciones(TEMAS.map(function(t){ return boton(t.q, function(){ elegir(t, true); }); }));
   }
-  function responder(t, previo){
-    burbuja((previo || "") + (EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + t.a, "bot");
-    var lista = [enlaceWa(t.tema)];
-    if(t.llamar) lista.push(enlaceTel());
-    lista.push(boton(T.otra, function(){ quitarOpciones(); menu(); }));
-    opciones(lista);
+  function textoDe(t, previo){
+    var cuerpo = t.a, enlace = "", m = cuerpo.match(/(<p><a [^>]*>[^<]*<\/a><\/p>)$/);
+    if(m && URGENTES[t.id]){ enlace = m[1]; cuerpo = cuerpo.slice(0, -enlace.length); }
+    return (previo || "") + (EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + cuerpo + (URGENTES[t.id] ? estadoAhora() : "") + enlace;
+  }
+  function responder(t, previo, yaEscribiendo){
+    hablar(textoDe(t, previo), function(){
+      var lista = [enlaceWa(t.tema)];
+      if(t.llamar) lista.push(enlaceTel());
+      lista.push(boton(T.otra, function(){ quitarOpciones(); menu(); }));
+      opciones(lista);
+    }, yaEscribiendo);
     medir("asistente-" + t.id);
   }
   function elegir(t, escribirPregunta){
     quitarOpciones();
     if(escribirPregunta) burbuja(t.q, "yo");
-    escribiendo(function(){ responder(t); });
+    responder(t);
     bajar();
   }
 
@@ -236,22 +286,27 @@
      Se busca la PRIMERA intención cuyo patrón encaja (no la que suma más palabras).
      Lo delicado va primero (hinchazón, medicación, dolor). Si nada encaja con claridad,
      el asistente lo dice y ofrece mandar la pregunta por WhatsApp: mejor eso que inventar. */
-  function normal(s){ return (" " + s + " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,;:()"«»]/g, " ").replace(/\s+/g, " "); }
+  function normal(s){
+    var n = (" " + s + " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,;:()"«»]/g, " ").replace(/\s+/g, " ");
+    for(var i = 0; i < 2; i++) n = n.replace(/ (q|k|ke|qe) /g, " que ").replace(/ (xq|pq|xk|porq) /g, " porque ").replace(/ x /g, " por ").replace(/ tb /g, " tambien ").replace(/ (porfa|xfa|plis|please) /g, " ");
+    return n.replace(/(.)\1{2,}/g, "$1");
+  }
   function tema(id){ for(var i = 0; i < TEMAS.length; i++) if(TEMAS[i].id === id) return TEMAS[i]; }
   var AVISO_GRAVE = C(
     "<p class=\"as-aviso\">Si la hinchazón crece deprisa, tienes fiebre alta o te cuesta tragar o respirar, no esperes: ve a urgencias de un hospital o llama al 112.</p>",
     "<p class=\"as-aviso\">Si la inflor creix de pressa, tens febre alta o et costa empassar o respirar, no esperis: ves a urgències d'un hospital o truca al 112.</p>");
-  var NOCHE = C(
-    "<p>Si estamos cerrados y el dolor no se calma, en Cataluña puedes llamar al <b>061 (Salut Respon)</b>: te orientan sobre si puedes esperar o a qué centro ir.</p>",
-    "<p>Si som tancats i el dolor no es calma, a Catalunya pots trucar al <b>061 (Salut Respon)</b>: t'orienten sobre si pots esperar o a quin centre anar.</p>");
   var URG = "<p><a href=\"/blog/urgencia-dental-hospitalet.html\">" + C("Qué hacer si te duele una muela","Què fer si et fa mal un queixal (en castellà)") + "</a></p>";
 
   var INTENCIONES = [
     { id:"despedida", re:/ (adios|adeu|hasta luego|hasta pronto|hasta manana|nos vemos|chao|chau|bye|fins aviat|fins dema|a reveure) /,
-      fn:function(){ return { id:"despedida", a:C("<p>¡Hasta pronto! 😊 ","<p>Fins aviat! 😊 ") + DESPEDIDA_HORA[franja()] + C(" Aquí estaré si te surge cualquier duda.</p>"," Seré aquí si et sorgeix qualsevol dubte.</p>"), corto:true }; } },
+      fn:function(){ return { id:"despedida", a:C("<p>¡Hasta pronto! ","<p>Fins aviat! ") + DESPEDIDA_HORA[franja()] + C(" Aquí estaré si te surge cualquier duda.</p>"," Seré aquí si et sorgeix qualsevol dubte.</p>"), corto:true }; } },
     { id:"gracias", re:/( (gracias|grac|merci|moltes gracies|mil gracies|thanks|thank you) |^ (vale|ok|okay|perfecto|perfecte|genial|de acuerdo|d acord|entendido|entesos) $)/,
-      fn:function(){ return { id:"gracias", a:C("<p>¡A ti! 😊 Ha sido un placer. ","<p>A tu! 😊 Ha estat un plaer. ") + DESPEDIDA_HORA[franja()] + C(" Si te surge otra duda, aquí estoy.</p>"," Si et sorgeix un altre dubte, sóc aquí.</p>"), corto:true }; } },
-    { id:"duele-trat", re:/((duele|dolera|duelen|fa mal|fara mal|es doloros[a-z]*) (ponerse|poner|hacerse|hacer|quitar|quitarse|sacar|sacarse|treure|posar|fer)( |$))|(anestesia)/,
+      fn:function(){ return { id:"gracias", a:C("<p>¡A ti! Ha sido un placer. ","<p>A tu! Ha estat un plaer. ") + DESPEDIDA_HORA[franja()] + C(" Si te surge otra duda, aquí estoy.</p>"," Si et sorgeix un altre dubte, sóc aquí.</p>"), corto:true }; } },
+    { id:"hoy", re:/((puedo|se puede|podria|puc|es pot) (ir|venir|pasar|anar|venir-hi) (hoy|manana|ahora|esta tarde|ara|avui|dema))|(hueco|forat|hora para hoy|cita para hoy|cita (hoy|avui)|me podeis (ver|atender) (hoy|manana))/,
+      a:C("<p>Para saber si hay hueco, lo más rápido es que nos llames o nos escribas por WhatsApp: en recepción miran la agenda al momento.</p><p>Si es por dolor, intentamos darte cita el mismo día o el siguiente.</p>",
+          "<p>Per saber si hi ha forat, el més ràpid és que ens truquis o ens escriguis per WhatsApp: a recepció miren l'agenda al moment.</p><p>Si és per dolor, intentem donar-te cita el mateix dia o l'endemà.</p>"),
+      tema:C("cita pronto","cita aviat"), llamar:true },
+    { id:"duele-trat", re:/((duele|dolera|duelen|fa mal|fara mal|es doloros[a-z]*) (ponerse|poner|hacerse|hacer|quitar|quitarse|sacar|sacarse|treure|posar|fer)( |$))|(anestesia)|(dolera|va a doler|van a doler|me hara dano|fara mal|em fara mal|es doloros)/,
       a:C("<p>Es una duda muy normal. En la visita el doctor te explica cómo es el tratamiento paso a paso, qué notarás y cómo lo hacemos para que estés cómodo. Si quieres, pregúntanoslo antes por WhatsApp.</p>",
           "<p>És un dubte molt normal. A la visita el doctor t'explica com és el tractament pas a pas, què notaràs i com ho fem perquè estiguis còmode. Si vols, pregunta'ns-ho abans per WhatsApp.</p>"),
       tema:C("dudas sobre el tratamiento","dubtes sobre el tractament"), preguntar:true },
@@ -259,10 +314,22 @@
       a:C("<p>Un implante que se mueve o duele hay que revisarlo pronto, aunque te lo pusieran en otra clínica. <b>Escríbenos o llámanos</b> y te buscamos hueco.</p><p><a href=\"/blog/me-duele-o-se-mueve-un-implante.html\">Me duele o se mueve un implante</a></p>" + AVISO_GRAVE,
           "<p>Un implant que es mou o fa mal s'ha de revisar aviat, encara que te'l posessin en una altra clínica. <b>Escriu-nos o truca'ns</b> i et busquem forat.</p><p><a href=\"/blog/me-duele-o-se-mueve-un-implante.html\">Em fa mal o es mou un implant (en castellà)</a></p>" + AVISO_GRAVE),
       tema:C("implante","implant"), llamar:true },
+    { id:"persona", re:/(hablar con (una persona|alguien|el doctor|la doctora|un humano|recepcion|el dentista)|persona real|eres (un |una )?(robot|bot|humano|persona|ia|maquina)|ets (un |una )?(robot|bot|huma|persona)|parlar amb (una persona|algu))/,
+      a:C("<p>Soy un asistente automático: te ayudo con las dudas más habituales.</p><p>Si prefieres hablar con una persona del equipo, escríbenos por WhatsApp o llámanos y te atienden en horario de clínica.</p>",
+          "<p>Sóc un assistent automàtic: t'ajudo amb els dubtes més habituals.</p><p>Si prefereixes parlar amb una persona de l'equip, escriu-nos per WhatsApp o truca'ns i t'atenen en horari de clínica.</p>"),
+      tema:C("hablar con una persona","parlar amb una persona"), llamar:true },
+    { id:"post-trat", re:/((me (hicieron|han hecho|hice|pusieron|han puesto|sacaron|han sacado|quitaron|han quitado|empastaron|rebajaron|dieron)|despues de|desde (el|la|que me)|tras (el|la)|em van (fer|posar|treure)|m han (fet|posat|tret)|despres de).{0,40}(empaste|relleno|endodon|conducto|corona|funda|extracc|muela|queixal|diente|dent |implante|implant|ferula|limpieza|neteja|ortodon|bracket|puente))/,
+      a:C("<p>Sin verte no podemos decirte si lo que notas es lo esperable en tu caso, y no queremos tranquilizarte ni asustarte sin motivo.</p><p>Escríbenos y te lo miramos, tanto si te lo hicimos nosotros como si fue en otra clínica.</p><p>Si las molestias van a más, hay hinchazón o fiebre, no esperes y llámanos.</p><p><a href=\"/blog/me-duele-una-corona-o-un-empaste-reciente.html\">Molestias después de un empaste o una corona</a></p>",
+          "<p>Sense veure't no et podem dir si el que notes és l'esperable en el teu cas, i no et volem tranquil·litzar ni espantar sense motiu.</p><p>Escriu-nos i t'ho mirem, tant si t'ho vam fer nosaltres com si va ser en una altra clínica.</p><p>Si les molèsties van a més, hi ha inflor o febre, no esperis i truca'ns.</p>"),
+      tema:C("molestias después de un tratamiento","molèsties després d'un tractament"), llamar:true },
+    { id:"esperar", re:/(puedo esperar|aguantar hasta|esperar (al|a la|hasta)|ya no (me )?duele|se me ha (pasado|quitado|calmado)|se (quita|pasa|cura) solo|puc esperar|ja no em fa mal|s ha passat)/,
+      a:C("<p>Depende de lo que notes. Si hay hinchazón, fiebre o un dolor fuerte que no se calma, no esperes.</p><p>Si se ha roto un trozo y no duele, no suele ser una urgencia de noche, pero pide cita en pocos días para que no vaya a más.</p><p>Y ojo: que el dolor se calme no siempre quiere decir que el problema se haya resuelto. Mejor que te lo miremos.</p>",
+          "<p>Depèn del que notis. Si hi ha inflor, febre o un dolor fort que no es calma, no esperis.</p><p>Si s'ha trencat un tros i no fa mal, no sol ser una urgència de nit, però demana cita en pocs dies perquè no vagi a més.</p><p>I compte: que el dolor es calmi no sempre vol dir que el problema s'hagi resolt. Millor que t'ho mirem.</p>"),
+      tema:C("¿puedo esperar?","puc esperar?"), llamar:true },
     { id:"grave", re:/(hinch|inflad|inflor|infla |flemon|fiebre|febre|no puedo (respirar|tragar)|me cuesta (respirar|tragar)|no puc (respirar|empassar)|em costa (respirar|empassar)|golpe|cop a la boca|accident)/,
       a:C(
-        "<p><b>Llámanos cuanto antes</b> al " + TEL_TXT + ": la hinchazón o un golpe necesitan que te vea un dentista pronto. Intentamos darte cita el mismo día.</p>" + AVISO_GRAVE + NOCHE,
-        "<p><b>Truca'ns com més aviat millor</b> al " + TEL_TXT + ": la inflor o un cop necessiten que et vegi un dentista aviat. Intentem donar-te cita el mateix dia.</p>" + AVISO_GRAVE + NOCHE),
+        "<p><b>Llámanos cuanto antes</b> al " + TEL_TXT + ": la hinchazón o un golpe necesitan que te vea un dentista pronto. Intentamos darte cita el mismo día.</p>" + AVISO_GRAVE,
+        "<p><b>Truca'ns com més aviat millor</b> al " + TEL_TXT + ": la inflor o un cop necessiten que et vegi un dentista aviat. Intentem donar-te cita el mateix dia.</p>" + AVISO_GRAVE),
       tema:C("urgencia","urgència"), llamar:true },
     { id:"salud", re:/(embaraz|embarassad|lactancia|diabet|anticoagul|sintrom|adiro|alergi|alergic|hipertens|tension alta|marcapasos|enfermedad|malaltia|quimio|bifosfon|tomo |estoy tomando|prenc )/,
       a:C("<p>Cuéntanoslo al pedir cita y en la visita: el doctor lo tiene en cuenta antes de cualquier tratamiento. Trae la <b>lista de los medicamentos</b> que tomas.</p><p>No dejes ni cambies ninguna medicación por tu cuenta: eso siempre con tu médico.</p>",
@@ -273,7 +340,7 @@
         "<p>Por aquí no podemos decirte qué medicamento tomar: depende de tu salud, de tus alergias y de lo que ya tomes.</p><p>Si tomas algún analgésico habitualmente y sabes que te sienta bien, puedes tomarlo según su prospecto. Si tienes dudas, <b>pregunta en la farmacia</b>. No tomes antibióticos por tu cuenta ni pongas aspirinas sobre la encía.</p><p>Lo importante es quitar la causa del dolor: <b>escríbenos o llámanos</b> e intentamos darte cita el mismo día o el siguiente.</p>" + AVISO_GRAVE,
         "<p>Per aquí no et podem dir quin medicament prendre: depèn de la teva salut, de les teves al·lèrgies i del que ja prenguis.</p><p>Si prens algun analgèsic habitualment i saps que et va bé, pots prendre'l segons el prospecte. Si tens dubtes, <b>pregunta a la farmàcia</b>. No prenguis antibiòtics pel teu compte ni posis aspirines sobre la geniva.</p><p>El més important és treure la causa del dolor: <b>escriu-nos o truca'ns</b> i intentem donar-te cita el mateix dia o l'endemà.</p>" + AVISO_GRAVE),
       tema:C("dolor","dolor"), llamar:true },
-    { id:"roto", re:/(roto|rota|partid|trencad|se me ha (caido|salido|roto|soltado)|se m ha (caigut|trencat)|caido|caigut|suelt|corona .*(cay|caig)|empaste .*(cay|caig))/,
+    { id:"roto", re:/(roto|rota|se me (ha )?(cayo|caido|roto|rompio|partio) (un |una |el |la )?(trozo|trocito|cacho|pedazo|diente|muela|empaste|corona)|trozo de (diente|muela)|trocito|partid|trencad|se me ha (caido|salido|roto|soltado)|se m ha (caigut|trencat)|caido|caigut|suelt|corona .*(cay|caig)|empaste .*(cay|caig))/,
       a:C(
         "<p><b>Escríbenos o llámanos</b> y te buscamos hueco pronto. Si se te ha caído una corona o un trozo, guárdalo y tráelo; no lo pegues con pegamentos de casa.</p><p>Si se te ha salido un diente entero por un golpe, llámanos ya: cuanto antes llegues, mejor.</p>" + URG,
         "<p><b>Escriu-nos o truca'ns</b> i et busquem forat aviat. Si t'ha caigut una corona o un tros, guarda'l i porta'l; no l'enganxis amb coles de casa.</p><p>Si t'ha sortit una dent sencera per un cop, truca'ns ja: com més aviat arribis, millor.</p>" + URG),
@@ -284,9 +351,13 @@
       tema:C("encías","genives") },
     { id:"dolor", re:/(urgen|duel|doler|dolor|fa mal|fan mal|molest|sensib|muela del juicio|queixal del seny|punzad)/,
       a:C(
-        "<p><b>Escríbenos o llámanos</b>: intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p><p>Atendemos de lunes a viernes, de 9:00 a 13:00 y de 16:00 a 20:00.</p>" + NOCHE + AVISO_GRAVE + URG,
-        "<p><b>Escriu-nos o truca'ns</b>: intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p><p>Atenem de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 20:00.</p>" + NOCHE + AVISO_GRAVE + URG),
+        "<p><b>Escríbenos o llámanos</b>: intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p>" + AVISO_GRAVE + URG,
+        "<p><b>Escriu-nos o truca'ns</b>: intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p>" + AVISO_GRAVE + URG),
       tema:C("dolor","dolor"), llamar:true },
+    { id:"juicio", re:/(muela del juicio|muelas del juicio|cordal|queixal del seny|queixals del seny)/,
+      a:C("<p>No siempre hay que sacarlas: depende de cómo estén y de si dan problemas, y eso se ve en la exploración y con una radiografía.</p><p>Si quieres, te las miramos y te explicamos con calma qué conviene en tu caso.</p>",
+          "<p>No sempre cal treure'ls: depèn de com estiguin i de si donen problemes, i això es veu a l'exploració i amb una radiografia.</p><p>Si vols, te'ls mirem i t'expliquem amb calma què convé en el teu cas.</p>"),
+      tema:C("muela del juicio","queixal del seny") },
     { id:"gestion-cita", re:/((cambiar|anular|cancelar|mover|aplazar|retrasar|adelantar|canviar|anul|cancel|ajornar).{0,25}cita)|(cita.{0,40}(cambiar|cambiarla|anular|anularla|cancelar|cancelarla|mover|moverla|canviar|anul))|(llego tarde|arribo tard)/,
       a:C("<p>Para cambiar o anular tu cita, <b>escríbenos por WhatsApp</b> o llámanos y recepción te lo gestiona.</p>",
           "<p>Per canviar o anul·lar la teva cita, <b>escriu-nos per WhatsApp</b> o truca'ns i recepció t'ho gestiona.</p>"),
@@ -359,11 +430,15 @@
       a:C("<p>Antes de sacar un diente vale la pena saber si se puede salvar. En la visita lo revisamos y te explicamos las opciones con calma.</p><p><a href=\"" + CASOS + "sacar-un-diente.html\">Me quieren sacar un diente</a></p>",
           "<p>Abans de treure una dent val la pena saber si es pot salvar. A la visita ho revisem i t'expliquem les opcions amb calma.</p><p><a href=\"" + CASOS + "treure-una-dent.html\">Em volen treure una dent</a></p>"),
       tema:C("sacar un diente","treure una dent") },
-    { id:"miedo", re:/(miedo|panico|nervios|ansiedad|fobia|por al dentista|tinc por|em fa por|angoixa)/,
-      a:C("<p>Es muy habitual y lo entendemos. Antes de hacer nada te explicamos qué vemos y qué haríamos, vamos a tu ritmo y <b>tú decides</b>. Dínoslo al pedir cita y lo tendremos en cuenta.</p>",
-          "<p>És molt habitual i ho entenem. Abans de fer res t'expliquem què veiem i què faríem, anem al teu ritme i <b>tu decideixes</b>. Digues-nos-ho en demanar cita i ho tindrem en compte.</p>"),
+    { id:"miedo", re:/(miedo|panico|nervios|ansiedad|fobia|por al dentista|tinc por|em fa por|angoixa|verguenza|vergonya|hace (mucho|anos|muchos anos) que no (voy|vengo|me miro)|fa anys que no|boca (fatal|destrozada|hecha polvo))/,
+      a:C("<p>Nadie te va a juzgar, aunque lleves años sin ir: estamos acostumbrados y lo importante es que has dado el paso.</p><p>Puedes venir primero solo a hablar, sin hacer nada ese día. Te explicamos qué vemos, vamos a tu ritmo, puedes pedir parar cuando lo necesites y <b>tú decides</b>.</p><p>Dínoslo al pedir cita y lo tendremos en cuenta.</p>",
+          "<p>Ningú no et jutjarà, encara que faci anys que no hi vas: hi estem acostumats i l'important és que has fet el pas.</p><p>Pots venir primer només a parlar, sense fer res aquell dia. T'expliquem què veiem, anem al teu ritme, pots demanar parar quan ho necessitis i <b>tu decideixes</b>.</p><p>Digues-nos-ho en demanar cita i ho tindrem en compte.</p>"),
       tema:C("miedo al dentista","por al dentista") },
     { id:"como", re:/(como funciona|com funciona|en que consiste|en que consisteix|segunda opinion|segona opinio)/, tema:"como" },
+    { id:"es-normal", re:/( es normal | es normal$| sera normal| es grave| es malo| es preocupante| es normal que| es greu| es dolent)/,
+      a:C("<p>Es una pregunta muy habitual, pero la respuesta depende de cada caso y sin verte no podemos saberlo.</p><p>Escríbenos contándonos lo que notas y te decimos si conviene que vengas pronto.</p>",
+          "<p>És una pregunta molt habitual, però la resposta depèn de cada cas i sense veure't no ho podem saber.</p><p>Escriu-nos explicant el que notes i et diem si convé que vinguis aviat.</p>"),
+      tema:C("¿es normal?","és normal?"), preguntar:true },
     { id:"otros-trat", re:/(limpieza|neteja|blanque|carilla|faceta|estetic|funda|corona|empaste|endodon|nervio|nervi|protesis|dentadura|encia|geniva|periodon|piorrea|bruxis|ferula de descarga|caries|tratamiento|tractament|haceis|feu |trabajais)/,
       a:C("<p>Hacemos odontología general para adultos y niños. Para saber cómo trataríamos tu caso concreto, el doctor tiene que verte; si quieres, pregúntanos primero por WhatsApp.</p><p><a href=\"" + CASOS + "\">Casos que revisamos</a></p>",
           "<p>Fem odontologia general per a adults i nens. Per saber com tractaríem el teu cas concret, el doctor t'ha de veure; si vols, pregunta'ns primer per WhatsApp.</p><p><a href=\"" + CASOS + "\">Casos que revisem</a></p>"),
@@ -398,7 +473,8 @@
     var n = normal(q);
     var m = n.match(/^ (hola|buenas noches|buenas tardes|buenos dias|buen dia|buenas|bon dia|bona tarda|bona nit|bones|hello|hi|hey|ei)( (doctor|doctora|doctores|a todos|equipo|que tal|com va|com estas|como estas|como esta))*( |$)/);
     if(!m) return null;
-    var g = m[1], eco;
+    var g = m[1], eco, ini = n.slice(0, 40);
+    var mas = ini.match(/(buenas noches|buenas tardes|buenos dias|buen dia|bon dia|bona tarda|bona nit)/); if(mas) g = mas[1];
     if(/buenos dias|buen dia/.test(g)) eco = "¡Buenos días!";
     else if(/buenas tardes/.test(g)) eco = "¡Buenas tardes!";
     else if(/buenas noches/.test(g)) eco = "¡Buenas noches!";
@@ -407,7 +483,8 @@
     else if(g === "bona nit") eco = "Bona nit!";
     else if(g === "buenas") eco = "¡Buenas!";
     else eco = C("¡Hola!","Hola!");
-    var resto = n.slice(m[0].length).replace(/^ *(como estas|que tal|com estas|com va)/, "");
+    var corte = mas ? Math.max(m[0].length, n.indexOf(mas[1]) + mas[1].length + 1) : m[0].length;
+    var resto = n.slice(corte).replace(/^ *(como estas|que tal|com estas|com va)/, "");
     return { eco:eco, resto:resto, comoEstas:/(como estas|que tal|com estas|com va)/.test(n.slice(0, m[0].length + 14)) };
   }
   function enlacePregunta(q){
@@ -415,35 +492,35 @@
     return enlaceWa(null, T.enviarWa, "whatsapp-asistente-pregunta", "https://wa.me/34" + TEL + "?text=" + encodeURIComponent(msg));
   }
 
+  var fallos = 0;
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var q = input.value.trim(); if(!q) return;
     input.value = ""; quitarOpciones(); burbuja(q, "yo"); bajar();
     var sal = saludoDe(q), resto = sal ? sal.resto : q;
     var t = resto.replace(/[\s¿?¡!.,;:]+/g, "") ? buscar(resto) : null;
-    var previo = sal ? "<p>" + sal.eco + (sal.comoEstas ? C(" Muy bien, gracias por preguntar 😊"," Molt bé, gràcies per preguntar 😊") : "") + "</p>" : "";
-    escribiendo(function(){
-      if(sal && !t && !resto.replace(/[\s¿?¡!.,;:]+/g, "")){
-        burbuja(previo.replace("</p>", (sal && sal.comoEstas) ? "</p>" : " 😊 Gracias por escribirnos.</p>") + C("<p>¿En qué te puedo ayudar? Escríbeme tu duda con tus palabras o elige una de estas:</p>","<p>En què et puc ajudar? Escriu-me el teu dubte amb les teves paraules o tria'n una d'aquestes:</p>"), "bot");
-        menu(); medir("asistente-saludo"); return;
-      }
-      if(t && t.corto){
-        burbuja(previo + t.a, "bot");
-        opciones([enlaceWa(null), boton(T.otra, function(){ quitarOpciones(); menu(); })]);
-        medir("asistente-" + t.id);
-      }
-      else if(t && t.preguntar){
-        burbuja(previo + (EMPATIA[t.id] ? "<p><b>" + EMPATIA[t.id] + "</b></p>" : "") + t.a, "bot");
-        opciones([enlacePregunta(q), boton(T.otra, function(){ quitarOpciones(); menu(); })]);
-        medir("asistente-" + t.id);
-      }
-      else if(t){ responder(t, previo); }
-      else{
-        burbuja(previo + "<p>" + T.nolose + "</p>", "bot");
-        opciones([enlacePregunta(q), boton(T.otra, function(){ quitarOpciones(); menu(); })]);
-        medir("asistente-sin-respuesta");
-      }
-    });
+    var previo = sal ? "<p>" + sal.eco + (sal.comoEstas ? C(" Muy bien, gracias por preguntar.", " Molt bé, gràcies per preguntar.") : "") + "</p>" : "";
+    var otra = function(){ return boton(T.otra, function(){ quitarOpciones(); menu(); }); };
+    if(sal && !t && !resto.replace(/[\s¿?¡!.,;:]+/g, "")){
+      hablar(previo.replace("</p>", (sal && sal.comoEstas) ? "</p>" : C(" Gracias por escribirnos.</p>"," Gràcies per escriure'ns.</p>")) + C("<p>¿En qué te puedo ayudar? Cuéntamelo con tus palabras o elige una de estas dudas:</p>","<p>En què et puc ajudar? Explica-m'ho amb les teves paraules o tria un d'aquests dubtes:</p>"), menu);
+      medir("asistente-saludo"); return;
+    }
+    if(t){ fallos = 0; }
+    if(t && t.corto){
+      hablar(previo + t.a, function(){ opciones([enlaceWa(null), otra()]); });
+      medir("asistente-" + t.id);
+    }
+    else if(t && t.preguntar){
+      hablar(textoDe(t, previo), function(){ opciones([enlacePregunta(q), otra()]); });
+      medir("asistente-" + t.id);
+    }
+    else if(t){ responder(t, previo); }
+    else{
+      fallos++;
+      var nolo = fallos === 1 ? T.nolose : T.nolose2;
+      hablar(previo + "<p>" + nolo + "</p>", function(){ opciones(fallos === 1 ? [enlacePregunta(q), otra()] : [enlacePregunta(q), enlaceTel(), otra()]); });
+      medir("asistente-sin-respuesta");
+    }
   });
 
   var empezado = false;
@@ -451,7 +528,7 @@
     panel.hidden = false;
     requestAnimationFrame(function(){ raiz.classList.add("as-abierto"); });
     btn.setAttribute("aria-expanded", "true");
-    if(!empezado){ empezado = true; burbuja("<p>" + SALUDO_HORA[franja()] + T.hola + "</p>", "bot"); menu(); log.scrollTop = 0; medir("asistente-abrir"); }
+    if(!empezado){ empezado = true; hablar("<p>" + SALUDO_HORA[franja()] + T.hola + "</p>", function(){ menu(); log.scrollTop = 0; }, true); medir("asistente-abrir"); }
     setTimeout(function(){ if(matchMedia("(min-width:621px)").matches) input.focus(); }, 250);
   }
   function cerrar(){
