@@ -113,7 +113,11 @@
   ];
 
   var T = {
-    abrir: C("¿Dudas? Pregúntanos","Dubtes? Pregunta'ns"),
+    abrir: C("¿Dudas?","Dubtes?"),
+    abrir2: C(" Pregúntanos"," Pregunta'ns"),
+    tease1: C("¿Tienes alguna duda? 👋","Tens algun dubte? 👋"),
+    tease2: C("Pregúntame aquí y te respondo al momento.","Pregunta'm aquí i et responc al moment."),
+    cerrarTease: C("Ocultar mensaje","Amagar el missatge"),
     titulo: C("Asistente de la clínica","Assistent de la clínica"),
     sub: C("Respuestas rápidas. Para tu caso, te atiende una persona por WhatsApp.","Respostes ràpides. Per al teu cas, t'atén una persona per WhatsApp."),
     hola: C(" 👋 Soy el asistente automático de la Clínica Dental Florida, de los doctores Vilà. Te ayudo con las dudas más habituales y, si lo prefieres, te paso con una persona del equipo. ¿En qué te puedo ayudar?"," 👋 Sóc l'assistent automàtic de la Clínica Dental Florida, dels doctors Vilà. T'ajudo amb els dubtes més habituals i, si ho prefereixes, et passo amb una persona de l'equip. En què et puc ajudar?"),
@@ -134,6 +138,16 @@
   var css = "" +
   ".as-btn{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + var(--as-bajo,0px));z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 20px 12px 14px;background:#2B2D35;color:#fff;font:600 .98rem/1.1 'Archivo',system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(35,36,43,.55);transition:transform .2s ease,opacity .2s ease}" +
   ".as-btn:hover{transform:translateY(-2px)}" +
+  ".as-btn{padding:14px 24px 14px 14px;font-size:1.06rem;box-shadow:0 0 0 3px #DCD3FF,0 14px 34px -8px rgba(35,36,43,.6)}" +
+  ".as-btn::before{content:'';position:absolute;inset:-3px;border-radius:inherit;border:3px solid #9C8AF0;animation:as-onda 2.6s ease-out infinite;pointer-events:none}" +
+  ".as-visto .as-btn::before{animation:none;opacity:0}" +
+  "@keyframes as-onda{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}" +
+  ".as-tease{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(92px + var(--as-bajo,0px));z-index:60;max-width:270px;background:#fff;color:#2B2D35;border-radius:18px 18px 4px 18px;padding:14px 38px 14px 16px;font:500 .98rem/1.4 'Archivo',system-ui,sans-serif;box-shadow:0 16px 40px -12px rgba(35,36,43,.45);border:1px solid #E4E0F2;cursor:pointer;animation:as-in .35s ease}" +
+  ".as-tease[hidden]{display:none}" +
+  ".as-tease b{display:block;font-weight:700;margin-bottom:2px}" +
+  ".as-tease .as-tx{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:none;color:#6B6D78;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0}" +
+  ".as-tease .as-tx svg{width:16px;height:16px}" +
+  ".as-abierto .as-tease{display:none}" +
   ".as-btn .as-ico{width:34px;height:34px;border-radius:50%;background:#DCD3FF;color:#2B2D35;display:grid;place-items:center;flex:none}" +
   ".as-btn .as-ico svg{width:19px;height:19px}" +
   ".as-btn .as-dot{position:absolute;top:6px;left:38px;width:10px;height:10px;border-radius:50%;background:#11704F;border:2px solid #2B2D35}" +
@@ -170,7 +184,7 @@
   ".as-form button svg{width:18px;height:18px}" +
   ".as-pie{margin:0;padding:2px 16px 10px;background:#fff;color:#5D5F6B;font-size:.74rem;text-align:center}" +
   "@keyframes as-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}" +
-  "@media (max-width:620px){.as-btn{padding:0;width:58px;height:58px;justify-content:center}.as-btn .as-txt{display:none}.as-btn .as-ico{width:58px;height:58px;background:#2B2D35;color:#DCD3FF}.as-btn .as-ico svg{width:26px;height:26px}.as-btn .as-dot{top:4px;left:auto;right:4px}" +
+  "@media (max-width:620px){.as-btn{padding:10px 18px 10px 10px;font-size:1rem}.as-btn .as-txt-l{display:none}.as-tease{bottom:calc(80px + var(--as-bajo,0px));max-width:min(270px,calc(100vw - 36px))}" +
   ".as-panel{right:0;left:0;bottom:0;width:100%;height:min(88vh,640px);height:min(88dvh,640px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}" +
   "@media (prefers-reduced-motion:reduce){.as-btn,.as-panel,.as-m,.as-opts{transition:none!important;animation:none!important}}";
 
@@ -184,7 +198,8 @@
 
   var raiz = document.createElement("div"); raiz.className = "as-raiz";
   raiz.innerHTML =
-    '<button class="as-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="as-ico">' + ICO_CHAT + '</span><span class="as-dot" aria-hidden="true"></span><span class="as-txt">' + T.abrir + '</span></button>' +
+    '<button class="as-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><span class="as-ico">' + ICO_CHAT + '</span><span class="as-dot" aria-hidden="true"></span><span class="as-txt">' + T.abrir + '<span class="as-txt-l">' + T.abrir2 + '</span></span></button>' +
+    '<div class="as-tease" role="button" tabindex="0" hidden><b>' + T.tease1 + '</b>' + T.tease2 + '<button class="as-tx" type="button" aria-label="' + T.cerrarTease + '">' + ICO_X + '</button></div>' +
     '<section class="as-panel" role="dialog" aria-modal="false" aria-label="' + T.titulo + '" hidden>' +
       '<header class="as-head"><span class="as-av" aria-hidden="true">V</span><div><b>' + T.titulo + '</b><small>' + T.sub + '</small></div><button class="as-x" type="button" aria-label="' + T.cerrar + '">' + ICO_X + '</button></header>' +
       '<div class="as-log" aria-live="polite"></div>' +
@@ -197,12 +212,20 @@
       log = raiz.querySelector(".as-log"), form = raiz.querySelector(".as-form"), input = form.querySelector("input");
 
   /* en móvil, por encima de la barra fija de WhatsApp/Llamar si la página la tiene */
+  /* ...y también por encima de la etiqueta «Powered by Netlify», que Netlify pone abajo a la derecha
+     y tapaba la burbuja (no deja pulsarla). */
   var mbar = document.querySelector(".mbar");
   function ajustar(){
     var h = (mbar && getComputedStyle(mbar).display !== "none") ? mbar.offsetHeight : 0;
+    var nl = document.getElementById("nl-badge-frame");
+    if(nl && getComputedStyle(nl).display !== "none") h = Math.max(h, nl.offsetHeight);
     raiz.style.setProperty("--as-bajo", h + "px");
   }
   ajustar(); addEventListener("resize", ajustar);
+  try{
+    var vigila = new MutationObserver(ajustar); vigila.observe(document.body, { childList:true });
+    setTimeout(function(){ vigila.disconnect(); ajustar(); }, 15000);
+  }catch(e){}
 
   function burbuja(html, quien){
     var d = document.createElement("div"); d.className = "as-m " + (quien === "yo" ? "as-yo" : "as-bot");
@@ -528,6 +551,7 @@
     panel.hidden = false;
     requestAnimationFrame(function(){ raiz.classList.add("as-abierto"); });
     btn.setAttribute("aria-expanded", "true");
+    marcarVisto();
     if(!empezado){ empezado = true; hablar("<p>" + SALUDO_HORA[franja()] + T.hola + "</p>", function(){ menu(); log.scrollTop = 0; }, true); medir("asistente-abrir"); }
     setTimeout(function(){ if(matchMedia("(min-width:621px)").matches) input.focus(); }, 250);
   }
@@ -536,6 +560,14 @@
     setTimeout(function(){ if(!raiz.classList.contains("as-abierto")) panel.hidden = true; }, 240);
     btn.focus();
   }
+  /* mensaje de bienvenida junto a la burbuja, para que se vea; si lo cierran no vuelve en esta visita */
+  var tease = raiz.querySelector(".as-tease");
+  function guardado(){ try{ return sessionStorage.getItem("as-visto") === "1"; }catch(e){ return false; } }
+  function marcarVisto(){ raiz.classList.add("as-visto"); tease.hidden = true; try{ sessionStorage.setItem("as-visto","1"); }catch(e){} }
+  if(guardado()) raiz.classList.add("as-visto");
+  else setTimeout(function(){ if(!empezado && !guardado()) tease.hidden = false; }, 3500);
+  tease.addEventListener("click", function(ev){ if(ev.target.closest(".as-tx")){ ev.stopPropagation(); marcarVisto(); return; } abrir(); });
+  tease.addEventListener("keydown", function(ev){ if(ev.target === tease && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); abrir(); } });
   btn.addEventListener("click", abrir);
   raiz.querySelector(".as-x").addEventListener("click", cerrar);
   document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" && raiz.classList.contains("as-abierto")) cerrar(); });
