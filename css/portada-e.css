@@ -238,3 +238,18 @@ em{font-style:normal;color:var(--mid)}
 .legal a{text-decoration:underline}
 .f-bot{margin-top:30px}
 .faq p a{color:#fff;text-decoration:underline}
+
+/* banda blanca */
+.big{background:#fff;color:var(--ink);display:grid;grid-template-columns:.75fr 1.25fr;grid-template-rows:1fr auto;min-height:0;align-items:start}
+.big:after{display:none}
+.big-img{position:relative;inset:auto;transform:none;grid-column:2;grid-row:1/3;align-self:end;padding:40px var(--pad) 0 0}
+.big-img img{height:auto;object-fit:contain}
+.big-t{grid-column:1;grid-row:1;padding:var(--pad)}
+.big-t .lab{color:var(--mid)}
+.big-card{position:relative;right:auto;bottom:auto;grid-column:1;grid-row:2;margin:0 0 var(--pad) var(--pad);background:var(--bg)}
+@media (max-width:900px){
+  .big{grid-template-columns:1fr;grid-template-rows:auto;display:grid}
+  .big-img{grid-column:1;grid-row:2;padding:10px 10px 0}
+  .big-t{grid-row:1}
+  .big-card{grid-row:3;margin:14px var(--pad) var(--pad)}
+}
