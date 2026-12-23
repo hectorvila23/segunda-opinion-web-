@@ -59,8 +59,8 @@ em{font-style:normal;color:var(--mid)}
 
 /* qué hacemos */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:110px var(--pad) 40px}
-.feat-img{width:min(300px,70%);border-radius:8px;overflow:hidden}
-.feat-img img{aspect-ratio:1/1;object-fit:cover}
+.feat-img{width:min(520px,100%);border-radius:8px;overflow:hidden}
+.feat-img img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .feat-t .lab{margin-bottom:28px}
 .feat-t h2{font-size:clamp(24px,2.5vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-bottom:28px;max-width:560px}
 
