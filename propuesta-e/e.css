@@ -258,3 +258,5 @@ em{font-style:normal;color:var(--mid)}
 .strip .addr{color:var(--ink);font-weight:700;margin-right:6px}
 .strip .addr:hover{text-decoration:underline}
 @media (max-width:900px){.hero .strip span:last-child{display:inline}.hero .strip span:first-child,.hero .strip .down{display:none}.hero .strip{justify-content:flex-start}}
+
+.strip .mkt{font-weight:400;font-size:inherit;opacity:.8}
