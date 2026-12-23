@@ -6,8 +6,59 @@
   var obs = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); obs.unobserve(e.target); } });
   }, { threshold:.18, rootMargin:"0px 0px -6% 0px" }) : null;
-  [].forEach.call(document.querySelectorAll(".rv,.blur-t,.card,.hero"), function(el){ obs ? obs.observe(el) : el.classList.add("in"); });
-  requestAnimationFrame(function(){ document.querySelector(".hero").classList.add("in"); });
+  [].forEach.call(document.querySelectorAll(".rv,.blur-t,.card"), function(el){ obs ? obs.observe(el) : el.classList.add("in"); });
+  /* 1b · héroe: las fotos salen del centro y se reparten como cartas; luego siguen al ratón y se abren con el scroll */
+  var hero = document.querySelector(".hero"), stage = document.querySelector(".stage"), cartasH = [].slice.call(document.querySelectorAll(".hc"));
+  //            x%   y%   ancho  giro profundidad
+  var ESC = [ [15,27,300,-7,.6], [7,67,150,6,1], [27,83,250,4,.8], [31,13,128,-4,1.2],
+              [85,28,290,7,.6], [69,13,132,5,1.2], [74,83,270,-5,.8], [93,67,150,-6,1] ];
+  var MOV = [ [22,9,150,-9,.6], [7,22,82,-12,1], [50,6,120,2,.8], [36,23,90,-4,1.2],
+              [78,9,150,9,.6], [64,23,90,5,1.2], [50,30,0,0,0], [93,22,82,12,1] ];
+  var repartido = false, mx = 0, my = 0, esMovil = false;
+  function colocar(){
+    esMovil = innerWidth <= 760;
+    var P = esMovil ? MOV : ESC, W = stage.clientWidth, H = esMovil ? 300 : stage.clientHeight;
+    cartasH.forEach(function(c, i){
+      var q = P[i], w = q[2] * (esMovil ? 1 : Math.min(1.15, Math.max(.75, W / 1366)));
+      c.style.setProperty("--x", q[0] + "%"); c.style.setProperty("--y", esMovil ? (70 + q[1] * 3.2) + "px" : q[1] + "%");
+      c.style.setProperty("--w", w + "px"); c.style.setProperty("--z", Math.round(q[4] * 10));
+      c.style.display = w ? "" : "none";
+      c.style.setProperty("--bd", (-i * 1.1) + "s");
+      c._q = q; c._dx = (50 - q[0]) / 100 * W; c._dy = esMovil ? (H * .9 - (70 + q[1] * 3.2)) : (50 - q[1]) / 100 * H;
+      if(!repartido){ c.style.setProperty("--tx", c._dx + "px"); c.style.setProperty("--ty", c._dy + "px"); c.style.setProperty("--r", ((i % 2 ? 1 : -1) * (8 + i * 3)) + "deg"); c.style.setProperty("--s", ".35"); }
+      else c.style.setProperty("--r", q[3] + "deg");
+    });
+  }
+  function repartir(){
+    if(repartido) return; repartido = true;
+    cartasH.forEach(function(c, i){
+      c.classList.add("dealt");
+      setTimeout(function(){
+        c.style.setProperty("--tx", "0px"); c.style.setProperty("--ty", "0px");
+        c.style.setProperty("--r", c._q[3] + "deg"); c.style.setProperty("--s", "1"); c.style.setProperty("--o", "1");
+      }, 120 + i * 85);
+      setTimeout(function(){ c.classList.remove("dealt"); c.classList.add("live"); }, 1600 + i * 85);
+    });
+    hero.classList.add("go");
+  }
+  function moverH(){
+    if(!repartido || quieto) return;
+    var r = hero.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height * .8)));
+    cartasH.forEach(function(c){
+      if(!c.classList.contains("live")) return;
+      var d = c._q[4];
+      c.style.setProperty("--px", (mx * d * 22 - c._dx * p * .5) + "px");
+      c.style.setProperty("--py", (my * d * 16 - c._dy * p * .35 - p * 60 * d) + "px");
+      c.style.setProperty("--o", (1 - p * .7).toFixed(3));
+    });
+  }
+  if(stage){
+    colocar(); addEventListener("resize", colocar);
+    if(quieto){ repartido = true; cartasH.forEach(function(c){ c.style.setProperty("--tx","0px"); c.style.setProperty("--ty","0px"); c.style.setProperty("--s","1"); c.style.setProperty("--o","1"); c.style.setProperty("--r", c._q[3] + "deg"); }); hero.classList.add("go"); }
+    else setTimeout(repartir, 250);
+    hero.addEventListener("pointermove", function(e){ if(e.pointerType !== "mouse") return; mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; moverH(); });
+    addEventListener("scroll", function(){ requestAnimationFrame(moverH); }, { passive:true });
+  }
 
   /* 2 · fotos del equipo: empiezan separadas y se acercan al centro con el scroll (escritorio) */
   var caja = document.querySelector(".team-box"), fotos = [].slice.call(document.querySelectorAll(".ph"));

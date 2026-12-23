@@ -21,7 +21,7 @@ body{margin:0;color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-s
     radial-gradient(900px 900px at 0% 70%,#EFE6EC 0,transparent 55%),
     var(--bg);
   background-attachment:fixed;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{margin:0;text-wrap:balance}
 h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.02}
@@ -43,7 +43,7 @@ h2{font-size:clamp(2.2rem,5vw,3.9rem)}
 .btn-lav:hover{transform:translateY(-2px)}
 
 /* cabecera flotante en pastilla */
-.nav{position:sticky;top:14px;z-index:30;display:flex;justify-content:center;padding:0 12px;margin-top:14px}
+.nav{position:sticky;top:14px;z-index:30;height:66px;display:flex;justify-content:center;padding:0 12px;margin-top:14px}
 .nav-in{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px -18px rgba(40,36,80,.5);max-width:100%}
 .nav-logo{width:96px;height:36px;flex:none;background:var(--ink);-webkit-mask:url(/img/logo-vila.svg) no-repeat left center/contain;mask:url(/img/logo-vila.svg) no-repeat left center/contain;margin-right:14px}
 .nav-in>a.l{font-size:.93rem;color:var(--muted);text-decoration:none;padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}
@@ -61,35 +61,46 @@ h2{font-size:clamp(2.2rem,5vw,3.9rem)}
 .blur-t .ch{display:inline-block;filter:blur(14px);opacity:.15;transition:filter .7s ease,opacity .7s ease}
 .blur-t.in .ch{filter:none;opacity:1}
 
-/* ---------- 1 · héroe: red de fichas ---------- */
-.hero{position:relative;padding:clamp(40px,7vw,90px) 0 clamp(60px,8vw,110px)}
-.net{position:relative;height:clamp(230px,26vw,300px);max-width:900px;margin:0 auto}
-.net svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.wires path{fill:none;stroke:#CBC7DD;stroke-width:1.4;stroke-dasharray:4 6;animation:flow 1.6s linear infinite}
-.wires circle{fill:var(--lav)}
-@keyframes flow{to{stroke-dashoffset:-20}}
-.tile{position:absolute;display:grid;place-items:center;border-radius:22px;background:#fff;box-shadow:var(--sh);transform:translate(-50%,-50%) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.25,1.2),opacity .6s ease}
-.hero.in .tile{transform:translate(-50%,-50%) scale(1);opacity:1}
-.tile .bob{display:grid;place-items:center;width:100%;height:100%;animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-7px)}}
-.tile svg{width:44%;height:44%}
-.tile img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.t-core{left:50%;top:50%;width:clamp(96px,11vw,124px);height:clamp(96px,11vw,124px);border-radius:30px;background:linear-gradient(160deg,var(--lav2),var(--lav));box-shadow:0 26px 50px -20px rgba(91,72,230,.75),0 0 0 8px rgba(255,255,255,.55)}
-.t-core .v{width:56%;height:56%;background:#fff;-webkit-mask:url(/img/logo-vila-v.svg) no-repeat center/contain;mask:url(/img/logo-vila-v.svg) no-repeat center/contain}
-.t-a{left:9%;top:52%;width:clamp(70px,8.5vw,92px);height:clamp(70px,8.5vw,92px);border:4px solid #fff;transition-delay:.15s}
-.t-b{left:25%;top:20%;width:58px;height:58px;background:#FFF3C4;color:#A07800;transition-delay:.25s}
-.t-c{left:24%;top:82%;width:64px;height:64px;background:#DDF0FD;color:#1679B8;transition-delay:.35s}
-.t-d{left:76%;top:22%;width:68px;height:68px;background:linear-gradient(160deg,#FF9E80,var(--coral));color:#fff;transition-delay:.3s}
-.t-e{left:91%;top:52%;width:clamp(70px,8vw,86px);height:clamp(70px,8vw,86px);color:var(--ink);transition-delay:.2s}
-.t-f{left:77%;top:84%;width:62px;height:62px;border:3px solid #fff;transition-delay:.4s}
-.t-b .bob{animation-delay:-1s}.t-c .bob{animation-delay:-2.5s}.t-d .bob{animation-delay:-3.5s}.t-e .bob{animation-delay:-.5s}.t-f .bob{animation-delay:-4.2s}.t-a .bob{animation-delay:-2s}
-.tip{position:absolute;white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--muted);background:#fff;border-radius:999px;padding:5px 10px;box-shadow:var(--sh);top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
-.hero h1{font-size:clamp(2.4rem,5.2vw,4.3rem);text-align:center;max-width:17ch;margin:clamp(26px,4vw,40px) auto 0}
-.hero .sub{text-align:center}
-.hero .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.free{font-size:.92rem;color:var(--muted);text-align:center;margin:18px auto 0;max-width:56ch}
-.free b{color:var(--ink)}
-@media (max-width:640px){.t-b,.t-f{display:none}.t-a{left:12%}.t-e{left:88%}.tip{display:none}}
+/* ---------- 1 · héroe: fotos de la clínica que se reparten como cartas ---------- */
+.hero{position:relative;overflow:hidden;margin-top:-80px;padding-top:80px}
+.blobs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:blob 18s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:520px;height:520px;background:#C9BEFF;left:-120px;top:10%}
+.blobs i:nth-child(2){width:420px;height:420px;background:#FFD0C2;right:-80px;top:4%;animation-duration:22s;animation-delay:-6s}
+.blobs i:nth-child(3){width:460px;height:460px;background:#CDE9FF;left:38%;bottom:-220px;animation-duration:26s;animation-delay:-12s}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.12)}100%{transform:translate(-40px,70px) scale(.95)}}
+.stage{position:relative;z-index:1;max-width:1440px;margin:0 auto;height:clamp(640px,min(100svh,62vw),860px)}
+.hc{position:absolute;margin:0;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z,1);
+  transform:translate(-50%,-50%) translate(var(--tx,0px),var(--ty,0px)) translate(var(--px,0px),var(--py,0px)) rotate(var(--r,0deg)) scale(var(--s,1));
+  opacity:var(--o,0);will-change:transform}
+.hc.dealt{transition:transform 1.25s cubic-bezier(.18,.9,.22,1.12),opacity .6s ease}
+.hc.live{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.hc-in{border-radius:24px;overflow:hidden;background:#fff;padding:6px;box-shadow:0 30px 60px -28px rgba(40,36,80,.55),0 4px 12px -4px rgba(40,36,80,.12);animation:bob 7s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.hc-in img{width:100%;height:auto;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:19px;transition:transform 1.2s ease}
+.hc:hover .hc-in img{transform:scale(1.06)}
+.hc.p .hc-in img{--ar:3/4;aspect-ratio:3/4;object-position:50% 18%}
+.hero-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;text-align:center;width:min(560px,92vw)}
+.hero-v{display:block;width:74px;height:74px;margin:0 auto 22px;border-radius:24px;background:linear-gradient(160deg,var(--lav2),var(--lav));box-shadow:0 22px 44px -18px rgba(91,72,230,.8),0 0 0 7px rgba(255,255,255,.6);position:relative;opacity:0;transform:scale(.4) rotate(-20deg);transition:transform .9s cubic-bezier(.2,.9,.25,1.3) .9s,opacity .5s .9s}
+.hero-v::after{content:"";position:absolute;inset:18%;background:#fff;-webkit-mask:url(/img/logo-vila-v.svg) no-repeat center/contain;mask:url(/img/logo-vila-v.svg) no-repeat center/contain}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1;opacity:0;transform:translateY(24px);filter:blur(10px);transition:all 1s cubic-bezier(.2,.8,.2,1) 1.05s}
+.hero h1 em{display:block;font-style:italic;color:var(--lav)}
+.hero-s{color:var(--muted);font-size:1.12rem;margin:16px 0 0;opacity:0;transform:translateY(16px);transition:all .9s ease 1.25s}
+.hero .acts{display:flex;justify-content:center;margin-top:26px;opacity:0;transform:translateY(16px);transition:all .9s ease 1.4s}
+.chip{display:inline-block;margin:18px 0 0;font-size:.86rem;color:var(--muted);background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;box-shadow:0 6px 18px -12px rgba(40,36,80,.5);opacity:0;transition:opacity .9s ease 1.6s}
+.chip b{color:var(--ink)}
+.hero.go .hero-v{opacity:1;transform:none}
+.hero.go h1,.hero.go .hero-s,.hero.go .acts{opacity:1;transform:none;filter:none}
+.hero.go .chip{opacity:1}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out 2.6s infinite}
+@keyframes shine{0%{left:-60%}40%,100%{left:130%}}
+@media (max-width:760px){
+  .stage{height:auto;padding:235px 0 40px}
+  .hero h1{font-size:2.5rem}
+  .hero-c{position:relative;left:auto;top:auto;transform:none;margin:0 auto}
+  .hero-v{display:none}
+  .hc-in{border-radius:18px;padding:4px}.hc-in img{border-radius:14px}
+}
 
 /* ---------- 2 · equipo: fotos que se acercan ---------- */
 .team{position:relative;padding:clamp(70px,9vw,120px) 0;overflow:hidden}
@@ -247,8 +258,8 @@ h2{font-size:clamp(2.2rem,5vw,3.9rem)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.tile,.blur-t .ch{opacity:1!important;transform:none!important;filter:none!important}
-  .tile{transform:translate(-50%,-50%)!important}
+  .rv,.blur-t .ch,.hero h1,.hero-s,.hero .acts,.chip,.hero-v{opacity:1!important;transform:none!important;filter:none!important}
+  .hc{opacity:1!important}
   .env .flap{transform:rotateX(180deg)}.env .doc{transform:none}
   .giant{filter:none;opacity:1;transform:none}
 }
