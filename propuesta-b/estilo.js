@@ -2,6 +2,11 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Selector de letra para la prueba: ?letra=a|b|c */
+  var letra = (new URLSearchParams(location.search).get("letra") || "a").toLowerCase();
+  if (letra === "b" || letra === "c") document.body.classList.add("l" + letra);
+  document.querySelectorAll(".fx a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-l") === letra || (letra !== "b" && letra !== "c" && a.getAttribute("data-l") === "a")); });
+
   /* Titulares que aparecen palabra a palabra */
   function partir(el) {
     var palabras = el.textContent.trim().split(/\s+/);
@@ -73,7 +78,7 @@
 
   function pintar(ahora) {
     var w = orbit.clientWidth, h = orbit.clientHeight;
-    var rx = w < 600 ? w * 0.36 : Math.min(w * 0.42, 480), ry = Math.min(h * 0.36, 200);
+    var rx = w < 600 ? w * 0.36 : Math.min(w * 0.42, 520), ry = Math.min(h * 0.36, 225);
     var r = hero.getBoundingClientRect();
     var sal = Math.min(1, Math.max(0, -r.top / (r.height * 0.8)));
     mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
@@ -100,7 +105,7 @@
 
   /* Frase, cierre y apariciones */
   var endCard = document.querySelector(".end-card");
-  var giant = document.querySelector(".giant");
+  var giant = document.querySelector(".end-photo");
   var endH = document.querySelector(".end h2");
   function alScroll() {
     var vh = window.innerHeight;
