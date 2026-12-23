@@ -238,3 +238,23 @@ em{font-style:normal;color:var(--mid)}
   .big-t{grid-row:1}
   .big-card{grid-row:3;margin:14px var(--pad) var(--pad)}
 }
+
+/* WhatsApp: objetivo principal */
+.wa-i{width:1.25em;height:1.25em;flex:none}
+.pill.wa,.wa-big{background:#25D366;border-color:#25D366;color:#0B3D20}
+.pill.wa:hover,.wa-big:hover{background:#1FB855;border-color:#1FB855;color:#062814}
+.wa-big{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;border-radius:999px;padding:18px 30px 18px 24px;font-size:19px;font-weight:800;margin-top:30px;box-shadow:0 10px 30px -10px #25D36699;transition:transform .25s,background .25s}
+.wa-big .wa-i{width:28px;height:28px}
+.wa-big:hover{transform:translateY(-2px)}
+.wa-big small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+.h-card u .wa-i{color:#1FB855}
+.wa-fix{position:fixed;left:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#0B3D20;border-radius:999px;padding:14px 20px 14px 16px;font-weight:800;font-size:16px;box-shadow:0 12px 30px -8px #0006;transition:transform .25s}
+.wa-fix .wa-i{width:26px;height:26px}
+.wa-fix:hover{transform:translateY(-2px)}
+.wa-fix:after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid #25D366;opacity:.6;animation:wap 2.4s ease-out infinite}
+@keyframes wap{from{transform:scale(.95);opacity:.7}to{transform:scale(1.15);opacity:0}}
+@media (max-width:900px){.wa-big{font-size:17px;padding:16px 24px 16px 18px;width:100%;justify-content:center}.wa-fix{left:12px;bottom:12px;padding:14px}.wa-fix span{display:none}}
+
+.strip .addr{color:var(--ink);font-weight:700;margin-right:6px}
+.strip .addr:hover{text-decoration:underline}
+@media (max-width:900px){.hero .strip span:last-child{display:inline}.hero .strip span:first-child,.hero .strip .down{display:none}.hero .strip{justify-content:flex-start}}
