@@ -43,6 +43,9 @@ h1,h2,h3{font-weight:400;letter-spacing:-.04em;margin:0}
 .ask b{background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .ask b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wa)}
 .trust{position:relative;z-index:2;list-style:none;margin:70px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 42px;color:#9da2ae;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.trust .metro{display:inline-flex;align-items:center;gap:6px}
+.ln{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border-radius:5px;color:#fff;font-size:11px;font-weight:800;letter-spacing:0}
+.ln.l1{background:#D2232A}.ln.l5{background:#0067B1;margin-left:6px}
 .up{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1s,transform 1s,filter 1s}
 .go .up{opacity:1;transform:none;filter:none}
 .go .hero-t>p{transition-delay:.15s}.go .ask{transition-delay:.3s}.go .trust{transition-delay:.5s}
