@@ -391,7 +391,7 @@ body:not(.home) > .wrap{max-width:800px;margin:clamp(0px,3vw,32px) auto;backgrou
 /* =====================================================================
    ESTILO 2 (dic 2026) · grafito y lavanda, titulares en Bodoni Moda
    Capa que se aplica encima del estilo anterior en todas las páginas
-   interiores. La portada usa su propia hoja (css/portada.css).
+   interiores. La portada usa su propia hoja (css/portada-f.css).
    ===================================================================== */
 @font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
