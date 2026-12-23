@@ -33,7 +33,7 @@ em{font-style:normal;color:var(--mid)}
 .h-big span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .h-big .ln2{color:var(--g)}
 .h-card{display:flex;gap:16px;align-items:center;width:max-content;max-width:100%}
-.h-card img{width:160px;height:100px;object-fit:cover;border-radius:8px}
+.h-card img{width:220px;height:130px;object-fit:cover;object-position:60% 50%;border-radius:8px}
 .h-card b{display:block;font-size:16px;margin-bottom:14px}
 .h-card u{text-decoration:none;display:inline-flex;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:6px;font-size:14px;font-weight:600}
 .h-card i{font-style:normal;transition:transform .25s}.h-card:hover i{transform:translateX(5px)}
