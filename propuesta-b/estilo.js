@@ -5,7 +5,15 @@
   /* Selector de letra para la prueba: ?letra=a|b|c */
   var letra = (new URLSearchParams(location.search).get("letra") || "a").toLowerCase();
   if (letra === "b" || letra === "c") document.body.classList.add("l" + letra);
-  document.querySelectorAll(".fx a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-l") === letra || (letra !== "b" && letra !== "c" && a.getAttribute("data-l") === "a")); });
+  function ponerLetra(l) {
+    document.body.classList.remove("lb", "lc");
+    if (l === "b" || l === "c") document.body.classList.add("l" + l);
+    document.querySelectorAll(".fx a").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-l") === (l === "b" || l === "c" ? l : "a")); });
+  }
+  ponerLetra(letra);
+  document.querySelectorAll(".fx a").forEach(function (x) {
+    x.addEventListener("click", function (e) { e.preventDefault(); ponerLetra(x.getAttribute("data-l")); });
+  });
 
   /* Titulares que aparecen palabra a palabra */
   function partir(el) {
