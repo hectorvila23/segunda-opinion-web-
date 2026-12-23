@@ -275,3 +275,8 @@ em{font-style:normal;color:var(--mid)}
 @media (max-width:900px){.hero .strip span:last-child{display:inline}.hero .strip span:first-child,.hero .strip .down{display:none}.hero .strip{justify-content:flex-start}}
 
 .strip .mkt{font-weight:400;font-size:inherit;opacity:.8}
+/* Llamar: botón fijo encima del de WhatsApp */
+.tel-fix{position:fixed;left:18px;bottom:88px;z-index:60;display:inline-flex;align-items:center;gap:10px;background:#363947;color:#fff;border-radius:999px;padding:12px 18px 12px 14px;font-weight:800;font-size:15px;box-shadow:0 12px 30px -8px #0006;transition:transform .25s}
+.tel-fix svg{width:22px;height:22px}
+.tel-fix:hover{transform:translateY(-2px)}
+@media (max-width:900px){.tel-fix{left:12px;bottom:80px;padding:14px}.tel-fix span{display:none}}
