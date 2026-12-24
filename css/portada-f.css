@@ -62,3 +62,4 @@ main section.blog{padding-top:0}.b-h{display:flex;justify-content:space-between;
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.posts a{background:var(--papel);border-radius:var(--r);padding:26px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:250px;transition:background .3s}.posts a:hover{background:#fff}
 .posts b{font-size:clamp(20px,1.7vw,26px);line-height:1.18;letter-spacing:-.02em;font-weight:650}.posts span{color:#4B4E59;font-size:16px}.tb{margin-top:24px;color:#4B4E59}
 @media(max-width:760px){.posts{grid-template-columns:1fr}.posts a{min-height:0;gap:18px}}
+@media(max-width:760px){body:has(#nl-badge-frame) .hero{min-height:calc(100svh - 264px)}}

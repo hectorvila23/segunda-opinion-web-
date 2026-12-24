@@ -37,3 +37,5 @@ footer.pie{display:block;color:#4B4E59;padding:clamp(56px,6vw,90px) var(--pad) 1
 @media(max-width:1240px){.top{gap:18px}.top nav a{padding:9px 12px;font-size:15px}}
 @media(max-width:1080px){.top{flex-wrap:wrap;row-gap:10px}.top nav{display:flex;order:3;width:100%;margin:0;justify-content:space-between}.top nav a{flex:1 1 auto;text-align:center}html{scroll-padding-top:130px}}
 @media(max-width:760px){.top nav{padding:3px;gap:0}.top nav a{font-size:clamp(12.5px,3.55vw,15px);letter-spacing:-.02em;padding:11px 4px}}
+/* El plan gratuito de Netlify pone su distintivo abajo a la derecha: la barra del móvil sube para que no tape WhatsApp */
+@media(max-width:760px){body:has(#nl-badge-frame) .barra{bottom:62px}body:has(#nl-badge-frame) footer.pie{padding-bottom:172px}}
