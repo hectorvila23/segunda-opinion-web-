@@ -28,7 +28,7 @@
 
   document.querySelectorAll("form.test").forEach(function(f){
     var ref = f.getAttribute("data-ref") || "web";
-    var btn = f.querySelector(".btn-wa"), cuenta = f.querySelector(".cuenta");
+    var btn = f.querySelector(".wa"), cuenta = f.querySelector(".cuenta");
     function update(){
       var marcadas = [].slice.call(f.querySelectorAll("input:checked")).map(function(i){ return i.value; });
       var txt = "Hola, os he encontrado en la web de segunda opinión (" + ref + ").";
