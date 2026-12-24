@@ -1,4 +1,4 @@
-/* Portada: presupuesto «traducido», abierto/cerrado y botón Dudas de la barra del móvil. */
+/* Portada: presupuesto «traducido» y abierto/cerrado. */
 (function(){
   var d=document, $=function(s){return d.querySelector(s);}, CA=d.documentElement.lang.indexOf('ca')===0;
   var sec=$('.trad'), lin=$('#lin'), obj=$('#obj'), b0=$('#b0'), b1=$('#b1'), tocado=false;
@@ -27,7 +27,4 @@
     est.textContent=ab?(CA?'Obert ara':'Abierto ahora'):(CA?'Ara tancat':'Ahora cerrado'); est.classList.toggle('on',ab);
   }
   hora(); setInterval(hora,30000);
-
-  // «Dudas» abre el asistente; si aún no ha cargado, baja a las preguntas
-  $('#dudas').addEventListener('click',function(){ var a=$('.as-btn'); if(a) a.click(); else $('#preguntas').scrollIntoView(); });
 })();

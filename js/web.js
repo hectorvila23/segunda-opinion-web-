@@ -46,6 +46,13 @@
   /* 3) Asistente de preguntas frecuentes (respuestas preparadas, sin IA): js/asistente.js */
   var as = document.createElement("script"); as.src = "/js/asistente.js"; as.defer = true; document.head.appendChild(as);
 
+  // «Dudas» (barra del móvil) abre el asistente; si aún no ha cargado, baja a las preguntas
+  var dudas = document.getElementById("dudas");
+  if(dudas) dudas.addEventListener("click", function(){
+    var b = document.querySelector(".as-btn"), p = document.querySelector(".faq");
+    if(b) b.click(); else if(p) p.scrollIntoView();
+  });
+
   document.querySelectorAll("video.portrait").forEach(function(v){
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); }
   });
