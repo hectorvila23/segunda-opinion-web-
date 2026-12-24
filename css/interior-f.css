@@ -139,4 +139,4 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;v
 .fila .info{display:none}.fila .on .info{display:block;padding:22px 20px 24px;animation:sube .5s .25s both}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 }
-#mariz{--x:66%}#mariam{--x:36%}#hector-vila{--x:58%}#ramon-vila{--x:34%}#eduard-vila{--x:53%}#rocio{--x:58%}
+#mariz{--x:58%}#mariam{--x:36%}#hector-vila{--x:58%}#ramon-vila{--x:34%}#eduard-vila{--x:53%}#rocio{--x:47%}
