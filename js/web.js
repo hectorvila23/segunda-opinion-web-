@@ -28,7 +28,7 @@
 
   document.querySelectorAll("form.test").forEach(function(f){
     var ref = f.getAttribute("data-ref") || "web";
-    var btn = f.querySelector(".btn-wa"), cuenta = f.querySelector(".cuenta");
+    var btn = f.querySelector(".wa"), cuenta = f.querySelector(".cuenta");
     function update(){
       var marcadas = [].slice.call(f.querySelectorAll("input:checked")).map(function(i){ return i.value; });
       var txt = "Hola, os he encontrado en la web de segunda opinión (" + ref + ").";
@@ -45,6 +45,13 @@
 
   /* 3) Asistente de preguntas frecuentes (respuestas preparadas, sin IA): js/asistente.js */
   var as = document.createElement("script"); as.src = "/js/asistente.js"; as.defer = true; document.head.appendChild(as);
+
+  // «Dudas» (barra del móvil) abre el asistente; si aún no ha cargado, baja a las preguntas
+  var dudas = document.getElementById("dudas");
+  if(dudas) dudas.addEventListener("click", function(){
+    var b = document.querySelector(".as-btn"), p = document.querySelector(".faq");
+    if(b) b.click(); else if(p) p.scrollIntoView();
+  });
 
   document.querySelectorAll("video.portrait").forEach(function(v){
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); }
