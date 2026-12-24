@@ -107,3 +107,36 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;v
 .mas{margin-top:14px}.mas summary{cursor:pointer;font-weight:700;font-size:16px;padding:8px 0;text-decoration:underline;text-underline-offset:5px;width:max-content;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas .ficha{margin-top:8px}
 .list .card>img{object-fit:contain}
 @media(max-width:760px){.ch .inner>img{max-height:210px}.mos.n5 li:first-child a{height:200px}.mos.n5 li:first-child img{height:88%;right:22px}.list .card>img{align-self:center}}
+
+/* equipo en fila: cada persona es una franja y la elegida se abre con su vídeo y su descripción (js/equipo.js) */
+.wrap .pista{font-weight:700;margin:30px 0 0}
+.team:not(.fila) .abre{display:none}
+.team.fila{--alto:clamp(480px,41vw,590px);display:flex;gap:10px;margin-top:18px;height:var(--alto)}
+.fila .doc{position:relative;display:block;flex:1 1 0;min-width:0;height:100%;border-radius:var(--r);overflow:hidden;background:var(--graf);color:#fff;transition:flex-grow .75s cubic-bezier(.3,.85,.25,1)}
+.fila .portrait{position:absolute;inset:0 auto 0 0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-position:var(--x,50%) 30%;transition:filter .5s}
+.fila .abre{position:absolute;inset:0;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;padding:20px;border:0;background:linear-gradient(to top,rgba(23,25,31,.82),rgba(23,25,31,0) 38%);color:#fff;font:inherit;text-align:left;cursor:pointer;white-space:nowrap}
+.fila .abre b{font-size:22px;letter-spacing:-.02em;line-height:1.15}.fila .abre small{font-size:14px}
+.fila .abre:focus-visible{outline-offset:-5px;border-radius:var(--r)}
+.fila .abre:after{content:"";position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(23,25,31,.6) linear-gradient(#fff,#fff) center/14px 2px no-repeat;background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff);background-size:14px 2px,2px 14px;background-position:center;background-repeat:no-repeat;transition:transform .5s,opacity .3s}
+.fila .info{visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.fila .on .info{visibility:visible;opacity:1;transition:opacity .45s .4s,visibility 0s .4s}
+.fila .on .abre{background:none}.fila .on .abre>*{opacity:0}.fila .on .abre:after{transform:rotate(45deg)}
+.fila.hay .doc:not(.on) .portrait{filter:grayscale(1) brightness(.72)}.fila.hay .doc:not(.on):hover .portrait{filter:none}
+.fila .doc h2{margin:0 0 6px;font-size:clamp(25px,2.2vw,32px)}.fila .doc p,.fila .ficha{color:#D5D7DE}.fila .doc p b{color:var(--roble)}.fila .num{color:#D5D7DE}.fila .ficha li{border-color:#565A6B}.fila .ficha b{color:#fff}
+@media(min-width:1081px){
+.fila:not(.hay) .doc:hover{flex-grow:1.35}
+.fila .doc.on{flex-grow:13.5}
+.fila .on .portrait,.fila .on .abre{width:calc(var(--alto)*.76)}
+.fila .info{position:absolute;top:0;bottom:0;left:calc(var(--alto)*.76);width:clamp(330px,29vw,400px);padding:34px 28px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6C7180 transparent}
+.fila.hay .doc:not(.on) .abre{padding:18px 0;align-items:center}.fila.hay .doc:not(.on) .abre b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:19px}.fila.hay .doc:not(.on) .abre small{display:none}.fila.hay .doc:not(.on) .abre:after{opacity:0}
+}
+@media(max-width:1080px){
+.team.fila{height:auto;align-items:flex-start;overflow-x:auto;position:relative;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) 14px;scrollbar-width:none}.team.fila::-webkit-scrollbar{display:none}
+.fila .doc,.fila .doc:nth-child(n+4){--v:clamp(230px,66vw,330px);flex:0 0 auto;width:clamp(132px,38vw,190px);height:auto;transition:width .6s cubic-bezier(.3,.85,.25,1)}
+.fila .portrait,.fila .on .portrait{position:relative;inset:auto;height:var(--v);transition:height .6s cubic-bezier(.3,.85,.25,1),filter .5s}
+.fila .abre{height:var(--v);bottom:auto;padding:16px}.fila .abre b{font-size:20px}.fila .abre small{font-size:13px}
+.fila .doc.on{width:min(420px,calc(100vw - 2*var(--pad)))}.fila .on .portrait,.fila .on .abre{height:min(500px,100vw)}
+.fila .info{display:none}.fila .on .info{display:block;padding:22px 20px 24px;animation:sube .5s .25s both}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}}
+}
+#mariz{--x:66%}#mariam{--x:36%}#hector-vila{--x:58%}#ramon-vila{--x:34%}#eduard-vila{--x:53%}#rocio{--x:58%}
