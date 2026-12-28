@@ -19,12 +19,13 @@
     ver.observe(lin);
   }
 
-  // Abierto o cerrado, hora de Madrid (lunes a viernes 9-13 y 16-20)
-  var est=$('#est');
+  // Abierto o cerrado: el horario y las fiestas están en js/web.js
+  var est=$('#est'), hs=est.nextElementSibling, normal=hs.textContent;
   function hora(){
-    var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
-    var t=p.hour*60+ +p.minute, ab=!/Sat|Sun/.test(p.weekday)&&((t>=540&&t<780)||(t>=960&&t<1200));
-    est.textContent=ab?(CA?'Obert ara':'Abierto ahora'):(CA?'Ara tancat':'Ahora cerrado'); est.classList.toggle('on',ab);
+    var h=window.horario(CA);
+    est.textContent=h.abierto?(CA?'Obert ara':'Abierto ahora'):h.fiesta?(CA?'Tancat per festes':'Cerrado por fiestas'):(CA?'Ara tancat':'Ahora cerrado');
+    est.classList.toggle('on',h.abierto);
+    hs.textContent=h.fiesta?(CA?'Tornem ':'Volvemos ')+h.cuando:normal;
   }
   hora(); setInterval(hora,30000);
 })();

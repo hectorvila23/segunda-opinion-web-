@@ -27,20 +27,14 @@
   function franja(){ var h = new Date().getHours(); return h >= 6 && h < 13 ? "dia" : (h >= 13 && h < 21 ? "tarde" : "noche"); }
   var SALUDO_HORA = { dia:C("¡Buenos días!","Bon dia!"), tarde:C("¡Buenas tardes!","Bona tarda!"), noche:C("¡Buenas noches!","Bona nit!") };
   var DESPEDIDA_HORA = { dia:C("Que tengas un buen día.","Que tinguis un bon dia."), tarde:C("Que tengas una buena tarde.","Que tinguis una bona tarda."), noche:C("Que descanses.","Que descansis.") };
-  function ahoraMadrid(){ try{ return new Date(new Date().toLocaleString("en-US", { timeZone:"Europe/Madrid" })); }catch(e){ return new Date(); } }
   function estadoAhora(){
-    var d = ahoraMadrid(), dia = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
-    var laborable = dia >= 1 && dia <= 5;
-    if(laborable && ((m >= 540 && m < 780) || (m >= 960 && m < 1200)))
+    var h = window.horario(CA), cuando = h.cuando;
+    if(h.abierto)
       return C("<p class=\"as-estado\">Ahora mismo estamos abiertos: si lo prefieres, llámanos y te atendemos.</p>","<p class=\"as-estado\">Ara mateix som oberts: si ho prefereixes, truca'ns i t'atenem.</p>");
-    var cuando;
-    if(laborable && m < 540) cuando = C("hoy a las 9:00","avui a les 9:00");
-    else if(laborable && m >= 780 && m < 960) cuando = C("a las 16:00","a les 16:00");
-    else if(dia >= 1 && dia <= 4) cuando = C("mañana a las 9:00","demà a les 9:00");
-    else cuando = C("el lunes a las 9:00","dilluns a les 9:00");
-    return C("<p class=\"as-estado\">Ahora la clínica está cerrada: lo que nos mandes por WhatsApp lo leemos " + cuando + ".</p><p>Si el dolor no se calma mientras tanto, en Cataluña puedes llamar al <b>061 (Salut Respon)</b>: te orientan sobre si puedes esperar o a qué centro ir.</p>",
-             "<p class=\"as-estado\">Ara la clínica és tancada: el que ens enviïs per WhatsApp ho llegim " + cuando + ".</p><p>Si el dolor no es calma mentrestant, a Catalunya pots trucar al <b>061 (Salut Respon)</b>: t'orienten sobre si pots esperar o a quin centre anar.</p>");
+    return C("<p class=\"as-estado\">Ahora la clínica está cerrada" + (h.fiesta ? " por fiestas" : "") + ": lo que nos mandes por WhatsApp lo leemos " + cuando + ".</p><p>Si el dolor no se calma mientras tanto, en Cataluña puedes llamar al <b>061 (Salut Respon)</b>: te orientan sobre si puedes esperar o a qué centro ir.</p>",
+             "<p class=\"as-estado\">Ara la clínica és tancada" + (h.fiesta ? " per festes" : "") + ": el que ens enviïs per WhatsApp ho llegim " + cuando + ".</p><p>Si el dolor no es calma mentrestant, a Catalunya pots trucar al <b>061 (Salut Respon)</b>: t'orienten sobre si pots esperar o a quin centre anar.</p>");
   }
+  function avisoFiestas(){ var h = window.horario(CA); return h.fiesta ? C("<p><b>Ahora estamos cerrados por fiestas. Volvemos " + h.cuando + ".</b></p>","<p><b>Ara estem tancats per festes. Tornem " + h.cuando + ".</b></p>") : ""; }
   var URGENTES = { hoy:1, dolor:1, grave:1, roto:1, medicacion:1, "implante-mal":1, "post-trat":1, esperar:1 };
 
   var EMPATIA = {
@@ -79,14 +73,14 @@
 
     { id:"dolor", q:C("Tengo dolor o es urgente","Tinc dolor o és urgent"),
       a:C(
-        "<p>Intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p><p>Nuestro horario es de lunes a viernes, de 9:00 a 13:00 y de 16:00 a 20:00.</p><p class=\"as-aviso\">Si tienes fiebre alta, la cara muy hinchada o te cuesta tragar o respirar, no esperes: ve a urgencias o llama al 112.</p>",
-        "<p>Intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p><p>El nostre horari és de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 20:00.</p><p class=\"as-aviso\">Si tens febre alta, la cara molt inflada o et costa empassar o respirar, no esperis: ves a urgències o truca al 112.</p>"),
+        "<p>Intentamos darte cita el mismo día o el siguiente para quitarte el dolor.</p><p>Nuestro horario es de lunes a jueves, de 9:00 a 13:00 y de 16:00 a 20:00, y los viernes, de 9:00 a 15:00.</p><p class=\"as-aviso\">Si tienes fiebre alta, la cara muy hinchada o te cuesta tragar o respirar, no esperes: ve a urgencias o llama al 112.</p>",
+        "<p>Intentem donar-te cita el mateix dia o l'endemà per treure't el dolor.</p><p>El nostre horari és de dilluns a dijous, de 9:00 a 13:00 i de 16:00 a 20:00, i els divendres, de 9:00 a 15:00.</p><p class=\"as-aviso\">Si tens febre alta, la cara molt inflada o et costa empassar o respirar, no esperis: ves a urgències o truca al 112.</p>"),
       tema:C("urgencia","urgència"), llamar:true },
 
     { id:"donde", q:C("¿Dónde estáis y qué horario tenéis?","On sou i quin horari teniu?"),
       a:C(
-        "<p><b>C/ Castellvell, 2</b><br>08905 L'Hospitalet de Llobregat (La Florida)</p><p>Metro: <b>Florida (L1)</b> y <b>Pubilla Cases (L5)</b>, a pocos minutos.</p><p>Horario: de lunes a viernes, de 9:00 a 13:00 y de 16:00 a 20:00.</p><p><a href=\"" + MAPS + "\" target=\"_blank\" rel=\"noopener\" data-evento=\"asistente-como-llegar\">Cómo llegar en Google Maps</a></p>",
-        "<p><b>C/ Castellvell, 2</b><br>08905 L'Hospitalet de Llobregat (La Florida)</p><p>Metro: <b>Florida (L1)</b> i <b>Pubilla Cases (L5)</b>, a pocs minuts.</p><p>Horari: de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 20:00.</p><p><a href=\"" + MAPS + "\" target=\"_blank\" rel=\"noopener\" data-evento=\"asistente-como-llegar\">Com arribar-hi a Google Maps</a></p>"),
+        "<p><b>C/ Castellvell, 2</b><br>08905 L'Hospitalet de Llobregat (La Florida)</p><p>Metro: <b>Florida (L1)</b> y <b>Pubilla Cases (L5)</b>, a pocos minutos.</p><p>Horario: de lunes a jueves, de 9:00 a 13:00 y de 16:00 a 20:00, y los viernes, de 9:00 a 15:00.</p><p><a href=\"" + MAPS + "\" target=\"_blank\" rel=\"noopener\" data-evento=\"asistente-como-llegar\">Cómo llegar en Google Maps</a></p>",
+        "<p><b>C/ Castellvell, 2</b><br>08905 L'Hospitalet de Llobregat (La Florida)</p><p>Metro: <b>Florida (L1)</b> i <b>Pubilla Cases (L5)</b>, a pocs minuts.</p><p>Horari: de dilluns a dijous, de 9:00 a 13:00 i de 16:00 a 20:00, i els divendres, de 9:00 a 15:00.</p><p><a href=\"" + MAPS + "\" target=\"_blank\" rel=\"noopener\" data-evento=\"asistente-como-llegar\">Com arribar-hi a Google Maps</a></p>"),
       tema:C("dirección y horario","adreça i horari") },
 
     { id:"traer", q:C("¿Qué tengo que traer?","Què he de portar?"),
@@ -479,8 +473,8 @@
           "<p>Per saber si treballem amb la teva mútua o assegurança, pregunta-ho a recepció per WhatsApp: t'ho confirmen de seguida. Si véns, porta la targeta.</p>"),
       tema:C("mutua","mútua"), preguntar:true },
     { id:"horario", re:/(horario|horari|a que hora|quina hora|hasta que hora|fins a quina|abr[ie]s|abiert|obri|obert|cerr[ai]s|tanqu|sabad|dissabte|domingo|diumenge|fin de semana|cap de setmana|festiv|agosto|agost|navidad|nadal|vacaciones|vacances)/,
-      a:C("<p>Abrimos <b>de lunes a viernes, de 9:00 a 13:00 y de 16:00 a 20:00</b>. Sábados y domingos, cerrado.</p><p>Para festivos y vacaciones, pregúntanos por WhatsApp. Los mensajes que llegan con la clínica cerrada los leemos al abrir.</p>",
-          "<p>Obrim <b>de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 20:00</b>. Dissabtes i diumenges, tancat.</p><p>Per a festius i vacances, pregunta'ns per WhatsApp. Els missatges que arriben amb la clínica tancada els llegim en obrir.</p>"),
+      a:C(avisoFiestas() + "<p>Abrimos <b>de lunes a jueves, de 9:00 a 13:00 y de 16:00 a 20:00, y los viernes, de 9:00 a 15:00</b>. Sábados y domingos, cerrado.</p><p>Para festivos y vacaciones, pregúntanos por WhatsApp. Los mensajes que llegan con la clínica cerrada los leemos al abrir.</p>",
+          avisoFiestas() + "<p>Obrim <b>de dilluns a dijous, de 9:00 a 13:00 i de 16:00 a 20:00, i els divendres, de 9:00 a 15:00</b>. Dissabtes i diumenges, tancat.</p><p>Per a festius i vacances, pregunta'ns per WhatsApp. Els missatges que arriben amb la clínica tancada els llegim en obrir.</p>"),
       tema:C("horario","horari") },
     { id:"donde", re:/(donde|on sou|on esteu|on es |direcc|adreca|ubicac|llegar|arribar|metro|autobus| bus |calle|carrer|mapa|maps)/, tema:"donde" },
     { id:"traer", re:/(traer|portar|llevar|dni|documentos|documents|papeles|papers|que necesito)/, tema:"traer" },
