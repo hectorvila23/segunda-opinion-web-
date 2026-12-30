@@ -63,3 +63,7 @@ main section.blog{padding-top:0}.b-h{display:flex;justify-content:space-between;
 .posts b{font-size:clamp(20px,1.7vw,26px);line-height:1.18;letter-spacing:-.02em;font-weight:650}.posts span{color:#4B4E59;font-size:16px}.tb{margin-top:24px;color:#4B4E59}
 @media(max-width:760px){.posts{grid-template-columns:1fr}.posts a{min-height:0;gap:18px}}
 @media(max-width:760px){body:has(#nl-badge-frame) .hero{min-height:calc(100svh - 264px)}}
+/* primera visita sin coste: bajo el titular y junto al botón de contacto */
+.h-t .free{grid-column:1/-1;order:1;max-width:none;padding:0;font-size:clamp(17px,1.5vw,22px)}.free b{font-weight:700}.h-t .free b{background:var(--roble);color:var(--tinta);border-radius:8px;padding:.16em .5em .2em;margin-right:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.l-c .free b{color:var(--roble)}.h-t>p:not(.free){order:0}
+.l-c .free{margin-bottom:20px}
+@media(max-width:760px){.h-t .free{order:0;font-size:17px;line-height:1.5}.hero:before{background:linear-gradient(to top,rgba(23,25,31,.92) 6%,rgba(23,25,31,.7) 52%,rgba(23,25,31,.12) 88%)}}
